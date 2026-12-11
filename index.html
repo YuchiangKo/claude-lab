@@ -291,6 +291,16 @@
     .toggle.sm { margin: 0; }
     .toggle.sm button { padding: 4px 12px; font-size: .85rem; }
     .more { display: inline-block; margin-top: 12px; font-weight: 700; text-decoration: none; }
+    /* 首頁右欄：車手、車隊前五名上下兩張卡 */
+    .miniStack { display: grid; gap: 18px; align-content: start; }
+    .miniStack h3 { margin-top: 0; }
+    /* 積分榜分頁：頂部跳轉連結與兩張積分表 */
+    .jumpLinks { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .jumpLinks a { padding: 8px 16px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); font-weight: 700; text-decoration: none; }
+    .jumpLinks a:hover { border-color: var(--ink-soft); }
+    .standingsGrid { grid-template-columns: minmax(0, 1fr); }  /* 表格欄位多，上下排列才不會被擠出橫向捲軸 */
+    .standingsGrid h3 { margin-top: 0; }
+    #driverStandingsCard, #teamStandingsCard { scroll-margin-top: 130px; }
     .gapCell { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
     .champLine { background: #fff8e1; border: 1px solid #f1d58a; border-radius: 10px; padding: 6px 12px; font-size: .9rem; margin: 6px 0 4px; }
 
@@ -505,8 +515,8 @@
       .countdown b { font-size: 1.45rem; }
       .drivers { grid-template-columns: 1fr; }
       .nextGrid { grid-template-columns: 1fr; gap: 16px; }
-      #miniStandings td .enName, #lastRaceCard td .enName { display: block; margin-left: 0; font-size: .74em; line-height: 1.2; }
-      #miniStandings td:nth-child(2), #lastRaceCard td:nth-child(2) { white-space: normal; }
+      .miniStandings td .enName, #lastRaceCard td .enName { display: block; margin-left: 0; font-size: .74em; line-height: 1.2; }
+      .miniStandings td:nth-child(2), #lastRaceCard td:nth-child(2) { white-space: normal; }
       .miniFace { float: left; margin-top: 2px; }
       .nextGrid .trackCol { max-width: 340px; }
       .driver .dTop { grid-template-columns: 104px 1fr; }
@@ -661,13 +671,17 @@
 
       <div class="grid cols2" style="margin-top:18px">
         <div class="card" id="lastRaceCard"></div>
-        <div class="card">
-          <div class="cardHead">
-            <h3>積分榜前五名</h3>
-            <div class="toggle sm" id="miniToggle"><button class="on" data-view="drivers">車手</button><button data-view="teams">車隊</button></div>
+        <div class="miniStack">
+          <div class="card">
+            <h3>車手積分前五名</h3>
+            <div class="miniStandings" id="miniDriverStandings"></div>
+            <a class="more" href="#standings">看完整車手積分榜 →</a>
           </div>
-          <div id="miniStandings"></div>
-          <a class="more" href="#standings">看完整積分榜與積分走勢 →</a>
+          <div class="card">
+            <h3>車隊積分前五名</h3>
+            <div class="miniStandings" id="miniTeamStandings"></div>
+            <a class="more" href="#standings-teams">看完整車隊積分榜 →</a>
+          </div>
         </div>
       </div>
 
@@ -761,17 +775,29 @@
     <section class="page" id="page-standings">
       <h1>積分榜</h1>
       <p class="lead" id="standingsLead">每站大獎賽結束後，積分會自動從公開賽事資料庫更新。</p>
-      <div class="toggle" id="standingsToggle">
-        <button class="on" data-view="drivers">車手</button>
-        <button data-view="teams">車隊</button>
+      <div class="jumpLinks">
+        <a href="#standings-drivers">🏎️ 車手積分榜</a>
+        <a href="#standings-teams">🏁 車隊積分榜</a>
       </div>
       <div class="card" style="margin-bottom:18px">
-        <h3 id="chartTitle">積分走勢</h3>
-        <p class="muted" style="margin:0">每站賽後的累積積分。滑鼠移到圖上（手機用手指點）可查看該站各車手的積分。</p>
+        <div class="cardHead">
+          <h3 id="chartTitle">積分走勢</h3>
+          <div class="toggle sm" id="standingsToggle"><button class="on" data-view="drivers">車手</button><button data-view="teams">車隊</button></div>
+        </div>
+        <p class="muted" style="margin:0">每站賽後的累積積分，右上角可切換車手或車隊。滑鼠移到圖上（手機用手指點）可查看該站的積分。</p>
         <div class="chartLegend" id="chartLegend"></div>
         <div class="chartBox" id="pointsChart"></div>
       </div>
-      <div class="card tableWrap"><table id="standingsTable"></table></div>
+      <div class="grid standingsGrid">
+        <div class="card" id="driverStandingsCard">
+          <h3>車手積分榜</h3>
+          <div class="tableWrap"><table id="driverStandingsTable"></table></div>
+        </div>
+        <div class="card" id="teamStandingsCard">
+          <h3>車隊積分榜</h3>
+          <div class="tableWrap"><table id="teamStandingsTable"></table></div>
+        </div>
+      </div>
     </section>
 
     <!-- 新手入門 -->
@@ -1034,7 +1060,7 @@
   <noscript><div class="wrap" style="padding:20px 0">Lights Out 是中文 F1 觀賽站，提供 2026 一級方程式台灣時間賽程、積分榜、正賽回放、車隊車手介紹與規則說明。請啟用 JavaScript 以瀏覽完整內容。</div></noscript>
   <footer>
     <div class="wrap">
-      <p>即時資料來源：<a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica F1 API</a>（Ergast 繼任專案，社群維護的公開 F1 資料庫）。內建備援資料整理自 RaceFans、Formula1.com 等報導，更新至 2026 年 11 月 30 日（卡達站後）。</p>
+      <p>即時資料來源：<a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica F1 API</a>（Ergast 繼任專案，社群維護的公開 F1 資料庫）。內建備援資料整理自 RaceFans、Formula1.com 等報導，更新至 2026 年 12 月 6 日（阿布達比站後，全季結束）。</p>
       <p>本站為非官方愛好者網站，與 Formula 1 及各車隊無關。</p>
       <p>賽車與車手照片來自<a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">維基共享資源</a>的自由授權檔案（CC BY、CC BY-SA、OGL），依授權條款標示作者如下；賽道線路資料來自 <a href="https://github.com/bacinger/f1-circuits" target="_blank" rel="noopener">bacinger/f1-circuits</a>（MIT 授權），維修區路線 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 貢獻者</a>（ODbL）；賽道圈速紀錄、彎道數整理自維基百科。</p>
       <p>車隊 Logo 取自維基共享資源（公有領域或 CC 授權），為各車隊之註冊商標，僅供辨識用途；Ferrari、Red Bull、Racing Bulls 因無自由授權 Logo，以代表色縮寫標示。</p>
@@ -1196,24 +1222,24 @@
       { round: 23, zh: '阿布達比大獎賽', circuit: '亞斯碼頭賽道', flag: '🇦🇪', dates: '12/4–12/6', raceDate: '2026-12-06', raceUtc: '2026-12-06T13:00:00Z' }
     ];
 
-    /* ================= 積分與成績（內建備援，卡達站後） ================= */
+    /* ================= 積分與成績（內建備援，阿布達比站後、全季結束） ================= */
     const fallbackData = {
-      lastRound: 22,
-      lastRaceName: '卡達大獎賽',
+      lastRound: 23,
+      lastRaceName: '阿布達比大獎賽',
       driverStandings: [
-        ['antonelli', 'Andrea Kimi Antonelli', 'mercedes', 427, 10],
-        ['verstappen', 'Max Verstappen', 'redBull', 316, 4],
-        ['russell', 'George Russell', 'mercedes', 282, 3],
-        ['hamilton', 'Lewis Hamilton', 'ferrari', 275, 1],
-        ['norris', 'Lando Norris', 'mclaren', 274, 3],
-        ['leclerc', 'Charles Leclerc', 'ferrari', 256, 1],
-        ['piastri', 'Oscar Piastri', 'mclaren', 182],
-        ['hadjar', 'Isack Hadjar', 'redBull', 126],
+        ['antonelli', 'Andrea Kimi Antonelli', 'mercedes', 442, 10],
+        ['verstappen', 'Max Verstappen', 'redBull', 341, 5],
+        ['russell', 'George Russell', 'mercedes', 294, 3],
+        ['norris', 'Lando Norris', 'mclaren', 284, 3],
+        ['hamilton', 'Lewis Hamilton', 'ferrari', 283, 1],
+        ['leclerc', 'Charles Leclerc', 'ferrari', 262, 1],
+        ['piastri', 'Oscar Piastri', 'mclaren', 200],
+        ['hadjar', 'Isack Hadjar', 'redBull', 130],
         ['lawson', 'Liam Lawson', 'racingBulls', 91],
-        ['gasly', 'Pierre Gasly', 'alpine', 52],
+        ['gasly', 'Pierre Gasly', 'alpine', 54],
         ['lindblad', 'Arvid Lindblad', 'racingBulls', 38],
         ['colapinto', 'Franco Colapinto', 'alpine', 35],
-        ['bearman', 'Oliver Bearman', 'haas', 23],
+        ['bearman', 'Oliver Bearman', 'haas', 24],
         ['bortoleto', 'Gabriel Bortoleto', 'audi', 15],
         ['hulkenberg', 'Nico Hülkenberg', 'audi', 14],
         ['sainz', 'Carlos Sainz', 'williams', 11],
@@ -1228,15 +1254,15 @@
         ['camara', 'Rafael Câmara', 'haas', 0]
       ].map(([family, en, teamKey, points, wins]) => ({ family, en, teamKey, points, wins: wins ?? null })),
       constructorStandings: [
-        ['mercedes', 709], ['ferrari', 531], ['redBull', 456], ['mclaren', 456], ['racingBulls', 116],
-        ['alpine', 87], ['haas', 31], ['audi', 29], ['williams', 16], ['astonMartin', 7], ['cadillac', 0]
+        ['mercedes', 736], ['ferrari', 545], ['redBull', 485], ['mclaren', 484], ['racingBulls', 116],
+        ['alpine', 89], ['haas', 32], ['audi', 29], ['williams', 16], ['astonMartin', 7], ['cadillac', 0]
       ].map(([teamKey, points]) => ({ teamKey, points, wins: null })),
       lastResults: [
-        ['antonelli', 'mercedes'], ['russell', 'mercedes'], ['piastri', 'mclaren'], ['verstappen', 'redBull'],
+        ['verstappen', 'redBull'], ['piastri', 'mclaren'], ['antonelli', 'mercedes'], ['russell', 'mercedes'],
         ['norris', 'mclaren'], ['hamilton', 'ferrari'], ['leclerc', 'ferrari'], ['hadjar', 'redBull'],
-        ['lawson', 'racingBulls'], ['bortoleto', 'audi']
+        ['gasly', 'alpine'], ['bearman', 'haas']
       ].map(([family, teamKey], i) => ({ family, teamKey, pos: i + 1, points: racePointsTable[i] })),
-      winners: { 19: { family: 'verstappen', teamKey: 'redBull' }, 20: { family: 'norris', teamKey: 'mclaren' }, 21: { family: 'verstappen', teamKey: 'redBull' }, 22: { family: 'antonelli', teamKey: 'mercedes' } },
+      winners: { 19: { family: 'verstappen', teamKey: 'redBull' }, 20: { family: 'norris', teamKey: 'mclaren' }, 21: { family: 'verstappen', teamKey: 'redBull' }, 22: { family: 'antonelli', teamKey: 'mercedes' }, 23: { family: 'verstappen', teamKey: 'redBull' } },
       schedule: null,
       lineup: null,
       isLive: false,
@@ -1246,6 +1272,46 @@
     /* ================= 近期消息（人工整理） ================= */
     // 近三個月重點消息（人工整理，附原文連結）：[日期, 分類, 標題, 內容, 網址, 來源]
     const newsItems = [
+      {
+            "date": "2026-12-10",
+            "tag": "場外",
+            "title": "2027 賽季發表會：米蘭 F1 The Show 12/10 開賣",
+            "body": "F1 將在 2027 年 2 月 18 日於米蘭 Unipol Dome 舉辦賽季發表會「F1 The Show」，22 位車手與 11 位領隊都會上台，現場也會看到新賽季塗裝。門票 12 月 10 日開賣，F1 Unlocked 會員可提前一小時購買，一般票價 50 歐元起。2 月 18 至 20 日另有免費的 F1 FanFest，米蘭汽車俱樂部也有 Casa F1 展覽（2 月 17 至 20 日）。",
+            "url": "https://www.gpblog.com/en/news/f1-2027-season-launch-in-milan-ticket-prices-and-pre-sale-details-revealed",
+            "source": "GPblog"
+      },
+      {
+            "date": "2026-12-08",
+            "tag": "判罰",
+            "title": "McLaren 申請重審 Norris 的 5 秒罰時，1 分之差丟掉車隊第三",
+            "body": "McLaren 週二向阿布達比站幹事提出「重審權」（Right of Review）申請，希望撤銷 Norris 的 5 秒罰時。Norris 與 Russell 纏鬥時被判離開賽道並取得持久優勢，從第四掉到第五，McLaren 少了 2 分，在車隊榜以 1 分落後 Red Bull 排第四，據 Crash.net 報導約損失 1,000 萬美元獎金。車隊稱判決「令人失望」。重審分兩階段：先審核是否有重大且相關的新證據，通過後才會重新審理罰則。開庭日期尚未公布。",
+            "url": "https://www.crash.net/f1/news/1112287/1/mclaren-lodges-right-review-request-over-costly-lando-norris-abu-dhabi-gp-penalty",
+            "source": "Crash.net"
+      },
+      {
+            "date": "2026-12-08",
+            "tag": "車隊",
+            "title": "賽季最後一天測試：Hadjar 最快，Ferrari 兩車都出動力單元問題",
+            "body": "賽後兩天的阿布達比季後測試，同時進行 Pirelli 2027 輪胎測試與年輕車手測試。Hadjar 用 2027 年的 C5 胎跑出 1:24.870 最快，Norris 慢將近 0.6 秒排第二，Mercedes 預備車手 Vesti 第三。Ferrari 很不順：Leclerc 跑三圈就因動力單元問題停了約兩小時，Hamilton 出場圈就停下，最後只跑 20 圈、排在最後。Haas 的 Câmara 因液壓問題損失約兩小時，仍跑了 100 多圈排第八。",
+            "url": "https://racer.com/2026/12/08/hadjar-tops-abu-dhabi-postseason-f1-test-as-ferrari-hits-trouble",
+            "source": "RACER"
+      },
+      {
+            "date": "2026-12-06",
+            "tag": "賽後",
+            "title": "Verstappen 含淚奪勝：獻給過世的叔叔，也是與工程師 Lambiase 的最後一戰",
+            "body": "Verstappen 的叔叔 Johan 在比賽前一週過世，他說：「這一週對家人來說非常難熬。」賽前他答應阿姨和姪子姪女要贏下這場。這也是他與比賽工程師 Lambiase 合作的最後一站，Lambiase 明年將加入 McLaren，兩人合作十多年拿下四座世界冠軍；2016 年第一次合作與這場告別戰，Verstappen 都是從第四位起跑奪勝。賽中他在無線電抱怨中性胎跑得很糟，Lambiase 提醒還留著一套新軟胎，換上後果然追回。這是他在阿布達比的第 6 勝（紀錄）、生涯第 76 勝。",
+            "url": "https://www.thestar.com.my/sport/motorsport/2026/12/07/motor-racing-emotional-verstappen-completes-a-circle-with-departing-lambiase",
+            "source": "Reuters（The Star）"
+      },
+      {
+            "date": "2026-12-06",
+            "tag": "賽果",
+            "title": "阿布達比站：Verstappen 倒數第二圈超越 Piastri 奪勝，Red Bull 以 1 分搶下車隊第三",
+            "body": "Hadjar 拿下生涯首個桿位，Antonelli、Russell、Verstappen 依序在後。起跑後 Antonelli 領先，Verstappen 升到第二；Gasly 與 Lindblad 碰撞引出虛擬安全車，Gasly 被罰 5 秒。Red Bull 第 15 圈讓 Verstappen 換中性胎，一度掉到第九；McLaren 雙車延後進站，Piastri 與 Norris 先後領跑，車隊最後下令把領先還給 Piastri。Verstappen 最後一段換上軟胎一路追回，先超越 Norris，再於倒數第二圈超越 Piastri，拿下本季第 5 勝。Piastri 第二、Antonelli 第三、Russell 第四；Norris 與 Russell 纏鬥時離開賽道取得優勢，賽後被罰 5 秒，從第四掉到第五。Hamilton 第六、Leclerc 第七、Hadjar 第八（阿布達比連續 11 年由桿位奪勝的紀錄就此中斷），Gasly 第九、Bearman 第十。Lindblad、Bortoleto、Bottas 退賽。全季最終積分：Antonelli 442 分、Verstappen 341 分、Russell 294 分；Norris 284 分以 1 分壓過 Hamilton 拿第四。車隊榜 Mercedes 736 分、Ferrari 545 分，Red Bull 485 分以 1 分壓過 McLaren 拿第三。",
+            "url": "https://www.formula1.com/en/latest/article/verstappen-storms-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW",
+            "source": "Formula1.com"
+      },
       {
             "date": "2026-11-30",
             "tag": "車隊",
@@ -1525,22 +1591,6 @@
             "body": "全新 Madring 賽道首次舉辦 F1，Antonelli 把握虛擬安全車時機進站反超，Verstappen 第二、Norris 第三。",
             "url": "https://www.formulaonehistory.com/2026-spanish-grand-prix/",
             "source": "Formula One History"
-      },
-      {
-            "date": "2026-09-06",
-            "tag": "賽果",
-            "title": "Antonelli 從第 19 位起跑贏下主場 Monza",
-            "body": "自 1983 年 John Watson 之後，首位從這麼後面的位置起跑奪冠的車手；也是 1966 年 Scarfiotti 之後，首位贏得義大利站的義大利車手。Russell 第二、Verstappen 第三。",
-            "url": "https://www.espn.com/f1/story/_/id/49535228/formula-1-2026-results-kimi-antonelli-lewis-hamilton-george-russell-winners-podium-final-positions-every-race",
-            "source": "ESPN"
-      },
-      {
-            "date": "2026-08-23",
-            "tag": "賽果",
-            "title": "Norris 贏得荷蘭站，Verstappen 主場撞車退賽",
-            "body": "Verstappen 在 Zandvoort 發生嚴重撞擊引發紅旗，Norris 重新開賽後領先 Mercedes 的 Antonelli 與 Russell 完賽，拿下連續第二勝。",
-            "url": "https://www.formula1.com/en/latest/article/norris-wins-dramatic-dutch-grand-prix-from-antonelli-and-russell-as-verstappen-crashes-out.Zn7iYevVGp5eHzFkTEAz7",
-            "source": "Formula1.com"
       }
     ];
 
@@ -1699,7 +1749,7 @@
     const legendDrivers = [{"id": "fangio", "zh": "Fangio", "en": "Juan Manuel Fangio", "flag": "🇦🇷", "years": "1950–1958", "bio": "F1 第一代王者。他在 1950 年代替 Alfa Romeo、Mercedes、Ferrari、Maserati 四支不同車隊奪冠，總是開著當時最好的車，也總能把它開到極限。", "ach": ["5 屆世界冠軍（1951、1954–1957），紀錄保持近半世紀", "史上唯一用 4 支不同車隊拿下冠軍的車手", "生涯勝率約 46%，至今仍是 F1 史上最高"], "titles": 5, "wins": 24, "entries": 58, "img": "Fangio_in_1955_(cropped).jpg"}, {"id": "clark", "zh": "Clark", "en": "Jim Clark", "flag": "🇬🇧", "years": "1960–1968", "bio": "蘇格蘭農家出身的天才，與 Lotus 車隊老闆 Chapman 合作無間，以極度平順的駕駛風格聞名。1968 年在德國霍根海姆的 F2 比賽中意外身亡，年僅 32 歲。", "ach": ["2 屆世界冠軍（1963、1965）", "1965 年同時拿下 F1 冠軍與美國印第安納波利斯 500", "被許多車手視為史上最有天賦的車手之一"], "titles": 2, "wins": 25, "entries": 73, "img": "Jim_Clark_in_1963_(cropped).JPG"}, {"id": "stewart", "zh": "Stewart", "en": "Jackie Stewart", "flag": "🇬🇧", "years": "1965–1973", "bio": "「飛翔的蘇格蘭人」。除了三座冠軍，他更大的影響是推動賽車安全：護欄、醫療中心、全罩式安全帽，許多今日的安全標準都從他開始。", "ach": ["3 屆世界冠軍（1969、1971、1973）", "1960 年代末起帶頭推動賽道安全改革", "退役後成立車隊，後來演變為今日的 Red Bull 車隊"], "titles": 3, "wins": 27, "entries": 100, "img": "Jackie_Stewart_at_the_2014_WEC_Silverstone_round.jpg"}, {"id": "lauda", "zh": "Lauda", "en": "Niki Lauda", "flag": "🇦🇹", "years": "1971–1985", "bio": "1976 年在紐柏林賽道嚴重燒傷、一度命危，僅僅 6 週後就重返賽場。電影《決戰終點線》（Rush）講的就是他與 Hunt 那一年的冠軍之爭。", "ach": ["3 屆世界冠軍（1975、1977、1984）", "1984 年以 0.5 分險勝隊友 Prost，是史上最小冠軍分差", "退役後擔任 Mercedes 車隊非執行董事，見證 Mercedes 霸業"], "titles": 3, "wins": 25, "entries": 173, "img": "Lauda_at_1982_Dutch_Grand_Prix.jpg"}, {"id": "prost", "zh": "Prost", "en": "Alain Prost", "flag": "🇫🇷", "years": "1980–1993", "bio": "綽號「教授」，以精算、省胎、穩定著稱。與 Senna 在 McLaren 的隊友對決是 F1 史上最經典的對手戲。", "ach": ["4 屆世界冠軍（1985、1986、1989、1993）", "1988 年與 Senna 聯手讓 McLaren 在 16 站中贏下 15 站", "曾是 F1 史上最多勝紀錄保持人"], "titles": 4, "wins": 51, "entries": 202, "img": "Festival_automobile_international_2015_-_Photocall_-_065_(cropped3).jpg"}, {"id": "senna", "zh": "Senna", "en": "Ayrton Senna", "flag": "🇧🇷", "years": "1984–1994", "bio": "巴西國民英雄，排位賽速度與雨戰能力無人能及。1994 年聖馬利諾大獎賽在伊莫拉的事故中不幸身亡，這場悲劇徹底改變了 F1 的安全規範。", "ach": ["3 屆世界冠軍（1988、1990、1991）", "65 次桿位，紀錄維持到 2006 年才被 Schumacher 打破", "摩納哥 6 勝，至今仍是該站最多勝"], "titles": 3, "wins": 41, "entries": 161, "img": "Ayrton_Senna_Pesawat_RC_Cropped.jpg"}, {"id": "michael_schumacher", "zh": "Schumacher", "en": "Michael Schumacher", "flag": "🇩🇪", "years": "1991–2006、2010–2012", "bio": "2000～2004 年與 Ferrari 締造五連霸，把車隊帶出長達 21 年的冠軍荒。他的體能訓練與團隊經營方式，定義了現代 F1 車手的樣貌。", "ach": ["7 屆世界冠軍（1994、1995、2000–2004）", "2002 年每一站都站上頒獎台", "91 勝，曾是史上最多勝紀錄保持人"], "titles": 7, "wins": 91, "entries": 308, "img": "Michael_Schumacher,_September_2005.jpg"}, {"id": "hakkinen", "zh": "Häkkinen", "en": "Mika Häkkinen", "flag": "🇫🇮", "years": "1991–2001", "bio": "1995 年在澳洲練習賽重傷、頭骨破裂，康復後在 McLaren 與 Schumacher 展開世紀對決，是 Schumacher 公開承認最尊敬的對手。", "ach": ["2 屆世界冠軍（1998、1999）", "2000 年比利時站在斯帕一次超越兩台車的經典超車", "芬蘭「冰人」車手傳統的代表人物"], "titles": 2, "wins": 20, "entries": 163, "img": "Mika_Häkkinen_Champions_for_Charity_2016-07-27.jpg"}, {"id": "raikkonen", "zh": "Räikkönen", "en": "Kimi Räikkönen", "flag": "🇫🇮", "years": "2001–2009、2012–2021", "bio": "話少、直率的「冰人」，無線電名言「Leave me alone, I know what I'm doing」廣為流傳。是 Ferrari 至今最後一位車手冠軍。", "ach": ["1 屆世界冠軍（2007），最後一站逆轉奪冠", "生涯出賽超過 350 場，退役時為史上最多", "曾跨足世界拉力錦標賽（WRC）"], "titles": 1, "wins": 21, "entries": 352, "img": "F12019_Schloss_Gabelhofen_(22)_(cropped).jpg"}, {"id": "alonso", "zh": "Alonso", "en": "Fernando Alonso", "flag": "🇪🇸", "years": "2001–2018、2021–", "bio": "終結 Schumacher 王朝的人，24 歲時成為當時最年輕的世界冠軍。年過 40 仍在 F1 前段競爭，是史上出賽最多的車手。", "ach": ["2 屆世界冠軍（2005、2006，Renault）", "史上出賽場次最多的 F1 車手", "跨界拿下利曼 24 小時耐力賽冠軍與世界耐力錦標賽冠軍"], "titles": 2, "wins": 32, "entries": 447, "img": "Alonso-68_(24710447098).jpg"}, {"id": "vettel", "zh": "Vettel", "en": "Sebastian Vettel", "flag": "🇩🇪", "years": "2007–2022", "bio": "Red Bull 王朝的核心，2010～2013 年四連霸。2008 年替 Racing Bulls 在蒙札拿下首勝，當時是史上最年輕分站冠軍。退役後投入環保與社會議題。", "ach": ["4 屆世界冠軍（2010–2013）", "2010 年以 23 歲成為最年輕世界冠軍，直到 2026 年才被 Antonelli 打破", "2013 年創下單季 9 連勝紀錄"], "titles": 4, "wins": 53, "entries": 300, "img": "Sebastian_Vettel_at_the_2026_Italian_Grand_Prix_(cropped).jpg"}, {"id": "hamilton", "zh": "Hamilton", "en": "Lewis Hamilton", "flag": "🇬🇧", "years": "2007–", "bio": "史上最成功的車手之一，新秀年就只差 1 分奪冠。轉戰 Mercedes 後主宰混合動力時代，2025 年起加盟 Ferrari。也是 F1 第一位黑人車手，長期推動賽車運動的多元化。", "ach": ["7 屆世界冠軍（2008、2014、2015、2017–2020），與 Schumacher 並列史上最多", "史上最多分站冠軍與最多桿位", "受封爵士（Sir Lewis Hamilton）"], "titles": 7, "wins": 106, "entries": 399, "img": "Prime_Minister_Keir_Starmer_meets_Sir_Lewis_Hamilton_(54566928382)_(cropped).jpg"}, {"id": "max_verstappen", "zh": "Verstappen", "en": "Max Verstappen", "flag": "🇳🇱", "years": "2015–", "bio": "17 歲就上 F1 正賽，2016 年轉入 Red Bull 後首戰即奪冠，至今仍是史上最年輕分站冠軍。2021 年在阿布達比最後一圈奪冠，之後展開四連霸。", "ach": ["4 屆世界冠軍（2021–2024）", "2023 年單季 19 勝、10 連勝，皆為史上紀錄", "18 歲 228 天贏得 2016 年西班牙站，史上最年輕分站冠軍"], "titles": 4, "wins": 74, "entries": 252, "img": "2024-08-25_Motorsport,_Formel_1,_Großer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_(medium_crop).jpg"}];
     const historyTimeline = [["1950", "世界錦標賽誕生", "5 月 13 日在英國銀石舉行第一場世界錦標賽，Farina 成為首位世界冠軍。"], ["1958", "車隊冠軍設立", "首度頒發車隊（製造商）冠軍，由 Vanwall 奪下。"], ["1968", "贊助商塗裝時代", "Lotus 車隊率先在賽車上塗裝商業贊助，F1 走向商業化。"], ["1976", "Lauda 與 Hunt 之爭", "Lauda 在紐柏林重傷後奇蹟復出，最終以 1 分之差輸給 Hunt。"], ["1977", "渦輪引擎與地面效應", "Renault 帶來渦輪增壓引擎，隔年 Lotus 以「地面效應」車身稱霸，F1 進入空氣力學時代。"], ["1988", "McLaren 16 站贏 15 站", "Senna 與 Prost 聯手創下單季最高勝率，兩人恩怨就此展開。"], ["1994", "伊莫拉黑色週末", "Ratzenberger 與 Senna 在聖馬利諾大獎賽相繼喪生，F1 全面強化安全規則。"], ["2000", "Ferrari 王朝", "Schumacher 替 Ferrari 拿下 21 年來首座車手冠軍，展開五連霸。"], ["2009", "Brawn 奇蹟", "前一年才從 Honda 接手的 Brawn 車隊，在唯一一個賽季同時拿下車手與車隊冠軍。"], ["2010", "Red Bull 四連霸", "Vettel 以 23 歲之齡成為當時最年輕世界冠軍，Red Bull 連霸四年。"], ["2014", "混合動力時代", "改用 1.6 升 V6 渦輪混合動力引擎，Mercedes 開啟車隊冠軍八連霸。"], ["2018", "Halo 護頭裝置", "駕駛艙上方加裝鈦合金 Halo，之後多次在重大事故中保護車手。"], ["2021", "阿布達比最終圈", "Verstappen 在最後一圈超越 Hamilton，奪下生涯首冠，是史上最具爭議的冠軍決戰之一。"], ["2022", "地面效應回歸", "新規則讓地面效應重返 F1，目的是讓賽車更容易跟車超車。"], ["2025", "McLaren 連霸", "McLaren 衛冕車隊冠軍，Norris 拿下生涯首座車手冠軍。"], ["2026", "新時代", "新引擎、主動式空力與 11 支車隊登場；Antonelli 以 20 歲成為史上最年輕世界冠軍，Mercedes 拿下第九座車隊冠軍。"]];
     // 2026 每站賽後的累積積分（第 1 站起），連上即時資料後會自動補上新的站次
-    const progressionBase = { rounds: 22, drivers: {"russell": [25, 51, 63, 80, 88, 88, 106, 131, 154, 154, 160, 183, 201, 211, 236, 236, 238, 242, 250, 262, 264, 282], "antonelli": [18, 47, 72, 100, 131, 156, 156, 171, 179, 204, 219, 242, 267, 292, 302, 320, 340, 365, 380, 390, 402, 427], "leclerc": [15, 34, 49, 59, 75, 75, 75, 79, 108, 126, 138, 155, 155, 167, 179, 191, 215, 233, 245, 249, 250, 256], "hamilton": [12, 33, 41, 51, 72, 90, 115, 125, 147, 159, 169, 183, 191, 191, 199, 214, 229, 241, 259, 261, 267, 275], "norris": [10, 15, 25, 51, 58, 58, 73, 79, 97, 103, 128, 159, 171, 186, 186, 188, 201, 211, 221, 246, 264, 274], "verstappen": [8, 8, 12, 26, 43, 43, 55, 73, 76, 91, 109, 112, 127, 145, 163, 188, 221, 236, 261, 279, 304, 316], "bearman": [6, 17, 17, 17, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 20, 20, 23, 23, 23, 23, 23, 23], "lindblad": [4, 4, 4, 4, 5, 13, 15, 16, 22, 24, 25, 25, 29, 31, 37, 38, 38, 38, 38, 38, 38, 38], "bortoleto": [2, 2, 2, 2, 2, 2, 2, 2, 6, 10, 10, 10, 10, 10, 10, 10, 10, 10, 14, 14, 14, 15], "gasly": [1, 9, 15, 16, 20, 26, 32, 32, 33, 33, 33, 35, 41, 41, 41, 41, 41, 42, 42, 42, 52, 52], "ocon": [0, 0, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 7, 7, 7, 7, 7, 7, 7, 7], "albon": [0, 0, 0, 1, 1, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], "lawson": [0, 8, 10, 10, 16, 26, 30, 32, 41, 41, 45, 51, 51, 59, 59, 65, 75, 77, 83, 89, 89, 91], "colapinto": [0, 1, 1, 7, 15, 15, 16, 16, 18, 19, 19, 19, 21, 27, 27, 27, 27, 27, 27, 27, 35, 35], "sainz": [0, 2, 2, 4, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 11, 11], "perez": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "hadjar": [0, 4, 4, 4, 14, 29, 37, 45, 55, 63, 71, 71, 71, 71, 86, 96, 97, 105, 107, 122, 122, 126], "piastri": [0, 3, 21, 43, 48, 60, 70, 82, 84, 94, 94, 106, 116, 120, 120, 128, 138, 144, 144, 152, 167, 182], "hulkenberg": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 6, 6, 7, 7, 7, 13, 13, 13, 14, 14, 14], "alonso": [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 7, 7, 7, 7, 7, 7, 7], "bottas": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "stroll": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "tsunoda": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "hirakawa": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1], "camara": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, teams: {"mercedes": [43, 98, 135, 180, 219, 244, 262, 302, 333, 358, 379, 425, 468, 503, 538, 556, 578, 607, 630, 652, 666, 709], "ferrari": [27, 67, 90, 110, 147, 165, 190, 204, 255, 285, 307, 338, 346, 358, 378, 405, 444, 474, 504, 510, 517, 531], "mclaren": [10, 18, 46, 94, 106, 118, 143, 161, 181, 197, 222, 265, 287, 306, 306, 316, 339, 355, 365, 398, 431, 456], "redBull": [8, 12, 16, 30, 57, 72, 92, 118, 131, 154, 180, 189, 204, 230, 263, 298, 332, 355, 382, 415, 440, 456], "haas": [6, 17, 18, 18, 19, 21, 21, 21, 21, 21, 21, 21, 21, 21, 27, 27, 30, 30, 31, 31, 31, 31], "racingBulls": [4, 12, 14, 14, 21, 39, 45, 48, 63, 65, 70, 70, 75, 77, 83, 90, 100, 102, 108, 114, 114, 116], "audi": [2, 2, 2, 2, 2, 2, 2, 2, 6, 10, 12, 16, 16, 17, 17, 17, 23, 23, 27, 28, 28, 29], "alpine": [1, 10, 16, 23, 35, 41, 48, 48, 51, 52, 52, 54, 62, 68, 68, 68, 68, 69, 69, 69, 87, 87], "williams": [0, 2, 2, 5, 7, 11, 11, 11, 11, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 12, 16, 16], "cadillac": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "astonMartin": [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 7, 7, 7, 7, 7, 7, 7]} };
+    const progressionBase = { rounds: 23, drivers: {"russell": [25, 51, 63, 80, 88, 88, 106, 131, 154, 154, 160, 183, 201, 211, 236, 236, 238, 242, 250, 262, 264, 282, 294], "antonelli": [18, 47, 72, 100, 131, 156, 156, 171, 179, 204, 219, 242, 267, 292, 302, 320, 340, 365, 380, 390, 402, 427, 442], "leclerc": [15, 34, 49, 59, 75, 75, 75, 79, 108, 126, 138, 155, 155, 167, 179, 191, 215, 233, 245, 249, 250, 256, 262], "hamilton": [12, 33, 41, 51, 72, 90, 115, 125, 147, 159, 169, 183, 191, 191, 199, 214, 229, 241, 259, 261, 267, 275, 283], "norris": [10, 15, 25, 51, 58, 58, 73, 79, 97, 103, 128, 159, 171, 186, 186, 188, 201, 211, 221, 246, 264, 274, 284], "verstappen": [8, 8, 12, 26, 43, 43, 55, 73, 76, 91, 109, 112, 127, 145, 163, 188, 221, 236, 261, 279, 304, 316, 341], "bearman": [6, 17, 17, 17, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 20, 20, 23, 23, 23, 23, 23, 23, 24], "lindblad": [4, 4, 4, 4, 5, 13, 15, 16, 22, 24, 25, 25, 29, 31, 37, 38, 38, 38, 38, 38, 38, 38, 38], "bortoleto": [2, 2, 2, 2, 2, 2, 2, 2, 6, 10, 10, 10, 10, 10, 10, 10, 10, 10, 14, 14, 14, 15, 15], "gasly": [1, 9, 15, 16, 20, 26, 32, 32, 33, 33, 33, 35, 41, 41, 41, 41, 41, 42, 42, 42, 52, 52, 54], "ocon": [0, 0, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 7, 7, 7, 7, 7, 7, 7, 7, 7], "albon": [0, 0, 0, 1, 1, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], "lawson": [0, 8, 10, 10, 16, 26, 30, 32, 41, 41, 45, 51, 51, 59, 59, 65, 75, 77, 83, 89, 89, 91, 91], "colapinto": [0, 1, 1, 7, 15, 15, 16, 16, 18, 19, 19, 19, 21, 27, 27, 27, 27, 27, 27, 27, 35, 35, 35], "sainz": [0, 2, 2, 4, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 11, 11, 11], "perez": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "hadjar": [0, 4, 4, 4, 14, 29, 37, 45, 55, 63, 71, 71, 71, 71, 86, 96, 97, 105, 107, 122, 122, 126, 130], "piastri": [0, 3, 21, 43, 48, 60, 70, 82, 84, 94, 94, 106, 116, 120, 120, 128, 138, 144, 144, 152, 167, 182, 200], "hulkenberg": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 6, 6, 7, 7, 7, 13, 13, 13, 14, 14, 14, 14], "alonso": [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 7, 7, 7, 7, 7, 7, 7, 7], "bottas": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "stroll": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "tsunoda": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "hirakawa": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1], "camara": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, teams: {"mercedes": [43, 98, 135, 180, 219, 244, 262, 302, 333, 358, 379, 425, 468, 503, 538, 556, 578, 607, 630, 652, 666, 709, 736], "ferrari": [27, 67, 90, 110, 147, 165, 190, 204, 255, 285, 307, 338, 346, 358, 378, 405, 444, 474, 504, 510, 517, 531, 545], "mclaren": [10, 18, 46, 94, 106, 118, 143, 161, 181, 197, 222, 265, 287, 306, 306, 316, 339, 355, 365, 398, 431, 456, 484], "redBull": [8, 12, 16, 30, 57, 72, 92, 118, 131, 154, 180, 189, 204, 230, 263, 298, 332, 355, 382, 415, 440, 456, 485], "haas": [6, 17, 18, 18, 19, 21, 21, 21, 21, 21, 21, 21, 21, 21, 27, 27, 30, 30, 31, 31, 31, 31, 32], "racingBulls": [4, 12, 14, 14, 21, 39, 45, 48, 63, 65, 70, 70, 75, 77, 83, 90, 100, 102, 108, 114, 114, 116, 116], "audi": [2, 2, 2, 2, 2, 2, 2, 2, 6, 10, 12, 16, 16, 17, 17, 17, 23, 23, 27, 28, 28, 29, 29], "alpine": [1, 10, 16, 23, 35, 41, 48, 48, 51, 52, 52, 54, 62, 68, 68, 68, 68, 69, 69, 69, 87, 87, 89], "williams": [0, 2, 2, 5, 7, 11, 11, 11, 11, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 12, 16, 16, 16], "cadillac": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "astonMartin": [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 7, 7, 7, 7, 7, 7, 7, 7]} };
 
     // 車隊 Logo（維基共享資源，公有領域或 CC 授權；各為該車隊之註冊商標，僅供辨識）
     const teamLogos = {"mercedes": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Mercedes-AMG_Petronas_F1_Team_logo_%282026%29.svg/120px-Mercedes-AMG_Petronas_F1_Team_logo_%282026%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "mclaren": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/McLaren_logo_%282026%29.svg/500px-McLaren_logo_%282026%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "alpine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Alpine_F1_Team_Logo.svg/120px-Alpine_F1_Team_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "haas": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/TGR_Haas_F1_Team_Logo_%282026%29.svg/120px-TGR_Haas_F1_Team_Logo_%282026%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "audi": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Audi-Logo_2016.svg/250px-Audi-Logo_2016.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "williams": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Williams_Racing_2022_logo.svg/500px-Williams_Racing_2022_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "astonMartin": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Aston_Martin_F1_Team_logo_2024.jpg/250px-Aston_Martin_F1_Team_logo_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "cadillac": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Cadillac_Formula_1_Team_logo.png/250px-Cadillac_Formula_1_Team_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"};
@@ -2065,21 +2115,21 @@
       return ahead === mine ? '同分' : '−' + (ahead - mine);
     }
 
-    // 首頁積分前五名：同時顯示落後榜首與落後前一名，差距大時也看得出相鄰名次的纏鬥
-    let miniView = 'drivers';
+    // 首頁積分前五名：車手、車隊各一張卡同時顯示；落後榜首與落後前一名並列，差距大時也看得出相鄰名次的纏鬥
     function renderMiniStandings() {
       const ds = state.driverStandings;
       const champ = ds[1] && (ds[0].points - ds[1].points) > remainingPoints(false);
-      if (miniView === 'drivers') {
-        $('#miniStandings').innerHTML = `${champ ? `<div class="champLine">🏆 ${driverLabel(ds[0].family, ds[0].en)} 已鎖定 ${season} 車手冠軍</div>` : ''}
+      {
+        $('#miniDriverStandings').innerHTML = `${champ ? `<div class="champLine">🏆 ${driverLabel(ds[0].family, ds[0].en)} 已鎖定 ${season} 車手冠軍</div>` : ''}
           <table><thead><tr><th>名次</th><th>車手</th><th class="num">積分</th><th class="num">落後榜首</th><th class="num">落後前一名</th></tr></thead><tbody>${ds.slice(0, 5).map((d, i) => `
           <tr><td class="pos">${i + 1}</td><td>${teamDot(d.teamKey)}${faceImg(d.family, 'miniFace')}${driverLabel(d.family, d.en)}</td>
           <td class="num"><b>${d.points}</b></td><td class="num gapCell">${i ? pointGap(ds[0].points, d.points) : '領先'}</td><td class="num gapCell">${i ? pointGap(ds[i - 1].points, d.points) : '—'}</td></tr>`).join('')}</tbody></table>`;
-      } else {
+      }
+      {
         const cs = state.constructorStandings;
         // 領先差距超過剩餘場次可拿的最高積分（兩車一、二名），即數學上確定車隊冠軍
         const teamChamp = cs[1] && (cs[0].points - cs[1].points) > remainingPoints(true);
-        $('#miniStandings').innerHTML = `${teamChamp ? `<div class="champLine">🏆 ${escapeHtml(teamName(cs[0].teamKey, cs[0].teamFallback))} 已鎖定 ${season} 車隊冠軍</div>` : ''}<table><thead><tr><th>名次</th><th>車隊</th><th class="num">積分</th><th class="num">落後榜首</th><th class="num">落後前一名</th></tr></thead><tbody>${cs.slice(0, 5).map((c, i) => `
+        $('#miniTeamStandings').innerHTML = `${teamChamp ? `<div class="champLine">🏆 ${escapeHtml(teamName(cs[0].teamKey, cs[0].teamFallback))} 已鎖定 ${season} 車隊冠軍</div>` : ''}<table><thead><tr><th>名次</th><th>車隊</th><th class="num">積分</th><th class="num">落後榜首</th><th class="num">落後前一名</th></tr></thead><tbody>${cs.slice(0, 5).map((c, i) => `
           <tr><td class="pos">${i + 1}</td><td>${teamDot(c.teamKey)}${escapeHtml(teamName(c.teamKey, c.teamFallback))}</td>
           <td class="num"><b>${c.points}</b></td><td class="num gapCell">${i ? pointGap(cs[0].points, c.points) : '領先'}</td><td class="num gapCell">${i ? pointGap(cs[i - 1].points, c.points) : '—'}</td></tr>`).join('')}</tbody></table>`;
       }
@@ -2223,21 +2273,22 @@
         : '目前使用內建資料：剩餘賽事為預定開賽時間，已完成賽事的時間與歷屆冠軍會在連上即時資料後補齊。';
     }
 
+    // 積分走勢圖目前顯示車手或車隊（兩張積分表則固定同時列出）
     let standingsView = 'drivers';
     function renderStandings() {
-      const table = $('#standingsTable');
-      if (standingsView === 'drivers') {
+      {
         const ds = state.driverStandings;
-        table.innerHTML = `<thead><tr><th>名次</th><th>車手</th><th class="hideSm">車隊</th><th class="num">勝場</th><th class="num">積分</th><th class="num">落後榜首</th><th class="num">落後前一名</th></tr></thead><tbody>${ds.map((d, i) => `
+        $('#driverStandingsTable').innerHTML = `<thead><tr><th>名次</th><th>車手</th><th class="hideSm">車隊</th><th class="num">勝場</th><th class="num">積分</th><th class="num">落後榜首</th><th class="num">落後前一名</th></tr></thead><tbody>${ds.map((d, i) => `
           <tr><td class="pos">${i + 1}</td>
           <td>${teamDot(d.teamKey)}${faceImg(d.family, 'miniFace')}<b>${driverLabel(d.family, d.en)}</b></td>
           <td class="hideSm">${teamLabel(d.teamKey, d.teamFallback)}</td>
           <td class="num">${d.wins ?? '—'}</td><td class="num"><b>${d.points}</b></td>
           <td class="num gapCell">${i ? pointGap(ds[0].points, d.points) : '—'}</td>
           <td class="num gapCell">${i ? pointGap(ds[i - 1].points, d.points) : '—'}</td></tr>`).join('')}</tbody>`;
-      } else {
+      }
+      {
         const cs = state.constructorStandings;
-        table.innerHTML = `<thead><tr><th>名次</th><th>車隊</th><th class="num">勝場</th><th class="num">積分</th><th class="num">落後榜首</th><th class="num">落後前一名</th></tr></thead><tbody>${cs.map((c, i) => `
+        $('#teamStandingsTable').innerHTML = `<thead><tr><th>名次</th><th>車隊</th><th class="num">勝場</th><th class="num">積分</th><th class="num">落後榜首</th><th class="num">落後前一名</th></tr></thead><tbody>${cs.map((c, i) => `
           <tr><td class="pos">${i + 1}</td>
           <td>${teamDot(c.teamKey)}<b>${teamLabel(c.teamKey, c.teamFallback)}</b></td>
           <td class="num">${c.wins ?? '—'}</td><td class="num"><b>${c.points}</b></td>
@@ -3135,12 +3186,17 @@
 
     /* ================= 分頁切換 ================= */
     const tabIds = ['overview', 'schedule', 'standings', 'live', 'teams', 'history', 'beginner', 'rules', 'glossary'];
+    // 積分榜分頁內的錨點：開啟積分榜後捲到對應的積分表
+    const standingsAnchors = { 'standings-drivers': 'driverStandingsCard', 'standings-teams': 'teamStandingsCard' };
     function showTab() {
-      const id = tabIds.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
+      const hash = location.hash.slice(1);
+      const anchor = standingsAnchors[hash];
+      const id = anchor ? 'standings' : tabIds.includes(hash) ? hash : 'overview';
       document.querySelectorAll('section.page').forEach((s) => s.classList.toggle('active', s.id === 'page-' + id));
       document.querySelectorAll('nav.tabs a').forEach((a) => a.classList.toggle('active', a.dataset.tab === id));
       window.scrollTo(0, 0);
       if (id === 'standings') renderChart();
+      if (anchor) document.getElementById(anchor).scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (id === 'live') initLive();
       else if (live.playing && !live.isLive) pauseLive();
     }
@@ -3151,16 +3207,9 @@
       if (!btn) return;
       standingsView = btn.dataset.view;
       document.querySelectorAll('#standingsToggle button').forEach((b) => b.classList.toggle('on', b === btn));
-      renderStandings();
+      renderChart();
     });
     $('#newsMore').addEventListener('click', () => { newsExpanded = !newsExpanded; renderNews(); });
-    $('#miniToggle').addEventListener('click', (e) => {
-      const btn = e.target.closest('button');
-      if (!btn) return;
-      miniView = btn.dataset.view;
-      document.querySelectorAll('#miniToggle button').forEach((b) => b.classList.toggle('on', b === btn));
-      renderMiniStandings();
-    });
     let resizeTimer = null;
     window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(renderChart, 150); });
 
@@ -3232,7 +3281,7 @@
         state = cached;
         state.isLive = false;
       }
-      renderPoints(); renderNews(); renderGlossary(); renderCredits(); renderHistory(); showTab(); renderAll();
+      renderPoints(); renderNews(); renderGlossary(); renderCredits(); renderHistory(); renderAll(); showTab(); // 先畫好積分表再切分頁，錨點才捲得到正確位置
       refresh();
       setInterval(refresh, autoRefreshMs);
       setInterval(tickCountdown, 1000);
