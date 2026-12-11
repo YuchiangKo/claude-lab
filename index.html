@@ -487,7 +487,8 @@
     #liveMap .secLabel.s2 { fill: var(--sec2); }
     #liveMap .secLabel.s3 { fill: var(--sec3); }
     .timing th.sec, .timing td.sec { text-align: right; min-width: 58px; }
-    .liveGrid .timing td, .liveGrid .timing th { padding: 6px 6px; }
+    .liveGrid .timing td, .liveGrid .timing th { padding: 6px 5px; }
+    .liveGrid .timing td:nth-child(2), .liveGrid .timing th:nth-child(2) { padding-left: 0; padding-right: 2px; }
     .timing td.sec .v { display: block; font-weight: 700; }
     .timing td.sec.old .v { opacity: .4; }
     .timing .ob { color: var(--purpleBest); }
@@ -548,6 +549,82 @@
     #cmpChart .series path { stroke-width: 2; }
     #cmpChart .secLine { stroke: var(--ink-faint); stroke-dasharray: 3 4; stroke-width: 1; }
     #cmpChart .secTxt { fill: var(--ink-faint); font-size: 11px; font-family: var(--display); font-weight: 800; font-style: italic; }
+    /* 賽況資訊列、計時表新增欄位、車手資料卡 */
+    .raceStrip { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 12px; }
+    .raceStrip[hidden], .drvCard[hidden], .deepSection[hidden] { display: none !important; }
+    .raceStrip span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: .84rem; color: var(--ink-soft); }
+    .raceStrip b { color: var(--ink); font-family: var(--display); }
+    .timing .posDelta { font-size: .74rem; font-weight: 800; white-space: nowrap; }
+    .posDelta.up { color: var(--greenBest); }
+    .posDelta.down { color: var(--accent); }
+    .posDelta.same { color: var(--ink-faint); }
+    .timing .stopFast { color: var(--purpleBest); font-weight: 800; }
+    .tyreDot { display: inline-flex; width: 20px; height: 20px; border-radius: 50%; border: 3px solid; align-items: center; justify-content: center; font-size: .62rem; font-weight: 900; background: #222; color: #fff; vertical-align: middle; }
+    .drvHead { display: flex; align-items: center; gap: 12px; border-left: 6px solid var(--team, #888); padding-left: 12px; margin-bottom: 12px; }
+    .drvHead .big { font-family: var(--display); font-style: italic; font-weight: 900; font-size: 2rem; line-height: 1; }
+    .drvHead .nm { font-family: var(--display); font-weight: 800; font-size: 1.05rem; line-height: 1.25; }
+    .statGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .statGrid div { background: var(--surface-2); border-radius: 10px; padding: 7px 10px; }
+    .statGrid span { display: block; font-size: .72rem; color: var(--ink-faint); font-weight: 700; }
+    .statGrid b { font-family: var(--display); font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+    .drvCard h4 { font-family: var(--display); margin: 10px 0 6px; font-size: .92rem; }
+    .pitList { list-style: none; padding: 0; margin: 6px 0 0; font-size: .86rem; }
+    .pitList li { display: grid; grid-template-columns: 4.6em minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+    .pitList .sec { font-family: var(--display); font-weight: 800; font-size: 1.02rem; }
+    /* 輪胎策略圖 */
+    .strat { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 3px 8px; align-items: center; font-size: .78rem; }
+    .strat .who { font-family: var(--display); font-weight: 800; white-space: nowrap; }
+    .strat .who i { display: inline-block; width: 4px; height: 13px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+    .strat .row { position: relative; height: 16px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+    .strat .row span { position: absolute; top: 0; bottom: 0; font-size: .62rem; font-weight: 900; color: #111; display: flex; align-items: center; justify-content: center; border-right: 2px solid var(--surface); overflow: hidden; }
+    .strat .row .future { position: absolute; top: 0; bottom: 0; right: 0; background: var(--surface-2); }
+    .strat .row .now { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); }
+    .stratKey { display: flex; gap: 10px; flex-wrap: wrap; font-size: .76rem; color: var(--ink-faint); margin-top: 8px; }
+    .stratKey i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: middle; margin-right: 4px; border: 1px solid var(--line); }
+    /* 深入數據 */
+    .deepSection { margin-top: 34px; }
+    .deepTitle { font-size: 1.5rem; margin: 0 0 4px; }
+    .deepGrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .deepGrid > .card { min-width: 0; }
+    .dw4 { grid-column: span 4; } .dw6 { grid-column: span 6; } .dw8 { grid-column: span 8; }
+    .deepSection > .card { margin-bottom: 18px; }
+    .deepHead { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; margin-bottom: 6px; }
+    .deepHead h3 { margin: 0; }
+    .pickLeg span { cursor: pointer; opacity: .45; border-radius: 6px; padding: 0 4px; }
+    .pickLeg span.on { opacity: 1; background: var(--surface-2); }
+    .chartBox .nowLine { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .chartBox .scBand { fill: #e8c547; opacity: .18; }
+    .deepEmpty { text-align: center; color: var(--ink-faint); padding: 26px 10px; background: var(--surface-2); border-radius: 10px; font-size: .9rem; }
+    .hbar { display: grid; grid-template-columns: 58px minmax(0, 1fr) 58px; gap: 8px; align-items: center; font-size: .84rem; padding: 3px 0; }
+    .hbar .drvName { font-family: var(--display); font-weight: 800; white-space: nowrap; }
+    .hbar .drvName i, .benchTable i.tb { display: inline-block; width: 4px; height: 14px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+    .hbar .track { height: 10px; background: var(--surface-2); border-radius: 5px; overflow: hidden; }
+    .hbar .track i { display: block; height: 100%; border-radius: 5px; }
+    .hbar b { text-align: right; font-family: var(--display); font-variant-numeric: tabular-nums; }
+    .wxNums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; font-size: .84rem; }
+    .wxNums div { background: var(--surface-2); border-radius: 8px; padding: 5px 9px; }
+    .wxNums b { font-family: var(--display); }
+    .benchGrid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 6px; }
+    .benchChips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .benchChips button { font: inherit; font-family: var(--display); font-weight: 800; font-size: .8rem; border: 1px solid var(--line); border-left: 4px solid var(--c); background: var(--surface-2); color: var(--ink-soft); border-radius: 8px; padding: 2px 8px 2px 6px; cursor: pointer; }
+    .benchChips button.on { background: color-mix(in srgb, var(--c) 22%, var(--surface)); color: var(--ink); border-color: var(--c); }
+    .benchQuick { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 12px; }
+    .benchQuick button { font: inherit; font-size: .8rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+    .benchMetrics { display: grid; gap: 3px; margin-bottom: 10px; }
+    .benchMetrics label { display: flex; gap: 8px; align-items: flex-start; padding: 5px 8px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; font-size: .88rem; }
+    .benchMetrics label:has(input:checked) { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+    .benchMetrics small { display: block; color: var(--ink-faint); font-size: .74rem; line-height: 1.35; }
+    .benchOpt { display: block; font-size: .84rem; margin-top: 6px; }
+    .benchOpt input[type=number] { width: 58px; font: inherit; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 1px 6px; }
+    .benchInsight { background: var(--surface-2); border-radius: 10px; padding: 9px 14px; font-size: .9rem; color: var(--ink-soft); margin-top: 8px; }
+    .benchInsight[hidden] { display: none; }
+    .benchInsight b { color: var(--ink); }
+    .benchTableWrap { margin-top: 14px; overflow-x: auto; }
+    .benchTable { font-variant-numeric: tabular-nums; }
+    .benchTable td, .benchTable th { padding: 6px 8px; font-size: .86rem; }
+    .benchTable td.best { color: var(--purpleBest); font-weight: 800; }
+    @media (max-width: 1200px) { .dw4, .dw8 { grid-column: span 6; } }
+    @media (max-width: 900px) { .deepGrid > .card { grid-column: span 12; } .benchGrid { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 600px) {
       .telMain { grid-template-columns: minmax(0, 1fr) auto; }
       .telRpm { grid-column: 1 / -1; }
@@ -785,6 +862,8 @@
       <div class="timeRow"><input type="range" id="timeSlider" min="0" max="1" value="0" step="1" disabled aria-label="比賽時間" data-en-aria-label="Race time"><span class="lapInfo" id="lapInfo">—</span></div>
       <div class="flagBanner" id="flagBanner"></div>
       <div class="relayInfo" id="relayInfo" hidden></div>
+      <!-- 賽況資訊列：天氣、全場最快圈、最快停車、進站次數，跟著回放時間更新 -->
+      <div class="raceStrip" id="raceStrip" hidden></div>
       <div class="liveGrid">
         <div class="card tableWrap">
           <div class="gapBar"><div class="toggle sm" id="gapToggle"><button data-gap="int" class="on"><span class="zhOnly">與前車差距</span><span class="enOnly">Interval</span></button><button data-gap="gap"><span class="zhOnly">與領先差距</span><span class="enOnly">Gap to leader</span></button></div><span class="muted"><span class="battleTag" style="margin:0 4px 0 0"><span class="zhOnly">纏鬥</span><span class="enOnly">Battle</span></span><span class="zhOnly">與前車 1 秒內，進入超車模式範圍</span><span class="enOnly">Within 1 s of the car ahead: Overtake Mode range</span></span></div>
@@ -814,10 +893,36 @@
             </div>
             <div class="telMsg" id="telMsg" hidden></div>
           </div>
+          <!-- 車手資料卡：選定車手的名次、進站紀錄與輪胎策略 -->
+          <div class="card drvCard" id="drvCard" hidden></div>
         </div>
       </div>
+      <div class="grid cols2" style="margin-top:18px">
+        <div class="card"><h3><span class="zhOnly">車隊無線電</span><span class="enOnly">Team Radio</span></h3><p class="muted" id="radioNote" style="margin:0 0 6px"><span class="zhOnly">隨著比賽時間出現，點 ▶ 播放原始錄音。文字稿為賽後以語音辨識（Whisper）自動轉錄的英文原文，可能有誤。</span><span class="enOnly">Messages appear as the race unfolds; tap ▶ to play the original audio. Transcripts are auto-generated after the race with speech recognition (Whisper) and may contain errors.</span></p><ul class="radioList" id="radioList"><li><span></span><span></span><span class="muted"><span class="zhOnly">尚無無線電</span><span class="enOnly">No radio yet</span></span></li></ul><audio id="radioAudio" preload="none"></audio></div>
+        <div class="card"><h3><span class="zhOnly">賽事管制訊息</span><span class="enOnly">Race Control</span></h3><ul class="rcList" id="rcList"><li><span>—</span><span class="zhOnly">尚無訊息</span><span class="enOnly">No messages yet</span></li></ul></div>
+        <div class="card">
+          <h3><span class="zhOnly">資料來源與即時資料說明</span><span class="enOnly">Data Sources</span></h3>
+          <p class="muted" id="srcNote" style="margin:0 0 8px"><span class="zhOnly">車輛位置、名次、間距與圈速來自 <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>（非官方、社群維護的公開 F1 資料 API）。比賽結束後的資料免費開放，通常賽後不久即可回放；正賽進行中的「即時」資料，OpenF1 只開放給付費帳號。</span><span class="enOnly">Car positions, order, gaps and lap times come from <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>, an unofficial, community-run F1 data API. Data is free once a session ends, so replays are usually available shortly after the race; live data during a race is for paid OpenF1 accounts only.</span></p>
+          <details><summary><span class="zhOnly">我有 OpenF1 付費帳號</span><span class="enOnly">I have a paid OpenF1 account</span></summary>
+            <p class="muted"><span class="zhOnly">貼上 access token 後，正賽進行中就能看到即時位置。token 只會存在這個瀏覽器分頁（sessionStorage），關掉分頁就會清除。</span><span class="enOnly">Paste your access token to see live positions during a race. The token is kept only in this browser tab (sessionStorage) and is cleared when you close it.</span></p>
+            <div style="display:flex;gap:8px"><input class="searchBox" style="margin:0" id="of1Token" type="password" placeholder="OpenF1 access token"><button class="refresh" id="of1TokenBtn" style="color:var(--ink)"><span class="zhOnly">儲存</span><span class="enOnly">Save</span></button></div>
+          </details>
+        </div>
+      </div>
+      <!-- 深入數據：想看更多細節的車迷往下捲；上半部跟著回放時間更新，分析工具看整場 -->
+      <div class="deepSection" id="deepSection" hidden>
+        <h2 class="deepTitle"><span class="zhOnly">深入數據</span><span class="enOnly">Deep Dive</span></h2>
+        <p class="lead"><span class="zhOnly">給想看更多細節的車迷：名次走勢、輪胎策略、進站、天氣、圈速與差距都會跟著上方的回放時間更新；再往下是最快圈速度疊圖，以及可以自由比較整場數據的分析工具。</span><span class="enOnly">For fans who want more detail: position changes, tyre strategy, pit stops, weather, lap times and gaps all follow the replay time above. Further down are the fastest-lap speed trace and an analysis tool for comparing the whole race.</span></p>
+        <div class="deepGrid">
+          <section class="card dw8"><div class="deepHead"><h3><span class="zhOnly">名次走勢</span><span class="enOnly">Position Changes</span></h3><span class="muted"><span class="zhOnly">點圖例可以標亮車手</span><span class="enOnly">Tap names to highlight drivers</span></span></div><div class="chartLegend pickLeg" id="dPosLeg"></div><div class="chartBox" id="dPosChart"></div></section>
+          <section class="card dw4"><div class="deepHead"><h3><span class="zhOnly">進站排行：停車秒數</span><span class="enOnly">Fastest Pit Stops</span></h3><span class="muted"><span class="zhOnly">到目前為止</span><span class="enOnly">So far</span></span></div><div id="dPitRank"></div></section>
+          <section class="card dw8"><div class="deepHead"><h3><span class="zhOnly">輪胎策略</span><span class="enOnly">Tyre Strategy</span></h3><span class="muted"><span class="zhOnly">依目前名次排列</span><span class="enOnly">In current race order</span></span></div><div id="dStrat"></div></section>
+          <section class="card dw4"><div class="deepHead"><h3><span class="zhOnly">天氣</span><span class="enOnly">Weather</span></h3></div><div class="chartLegend" id="dWxLeg"></div><div class="chartBox" id="dWxChart"></div><div class="wxNums" id="dWxNums"></div></section>
+          <section class="card dw6"><div class="deepHead"><h3><span class="zhOnly">圈速走勢</span><span class="enOnly">Lap Times</span></h3><span class="muted"><span class="zhOnly">目前前五名，不含進站圈與安全車圈</span><span class="enOnly">Current top 5, excluding pit and safety car laps</span></span></div><div class="chartLegend" id="dPaceLeg"></div><div class="chartBox" id="dPaceChart"></div></section>
+          <section class="card dw6"><div class="deepHead"><h3><span class="zhOnly">與領先差距</span><span class="enOnly">Gap to Leader</span></h3><span class="muted"><span class="zhOnly">目前前十名</span><span class="enOnly">Current top 10</span></span></div><div class="chartLegend" id="dGapLeg"></div><div class="chartBox" id="dGapChart"></div></section>
+        </div>
       <!-- 最快圈速度疊圖：兩位車手最快圈的速度曲線，橫軸為圈內距離 -->
-      <div class="card cmpCard" id="cmpCard" style="margin-top:18px">
+      <div class="card cmpCard" id="cmpCard">
         <h3><span class="zhOnly">最快圈速度疊圖</span><span class="enOnly">Fastest Lap Speed Trace</span></h3>
         <p class="muted" style="margin:0 0 6px"><span class="zhOnly">選兩位車手，比較兩人本場最快圈在賽道每個位置的車速；下方色帶把一圈切成小段，顏色代表該段比較快的車手。</span><span class="enOnly">Pick two drivers to compare their speed around their fastest lap of the race. The strip below splits the lap into mini-sectors, coloured by whoever was quicker there.</span></p>
         <div class="cmpBar">
@@ -830,16 +935,30 @@
         <div class="chartBox" id="cmpChart"></div>
         <div class="telMsg" id="cmpMsg" hidden></div>
       </div>
-      <div class="grid cols2" style="margin-top:18px">
-        <div class="card"><h3><span class="zhOnly">車隊無線電</span><span class="enOnly">Team Radio</span></h3><p class="muted" id="radioNote" style="margin:0 0 6px"><span class="zhOnly">隨著比賽時間出現，點 ▶ 播放原始錄音。文字稿為賽後以語音辨識（Whisper）自動轉錄的英文原文，可能有誤。</span><span class="enOnly">Messages appear as the race unfolds; tap ▶ to play the original audio. Transcripts are auto-generated after the race with speech recognition (Whisper) and may contain errors.</span></p><ul class="radioList" id="radioList"><li><span></span><span></span><span class="muted"><span class="zhOnly">尚無無線電</span><span class="enOnly">No radio yet</span></span></li></ul><audio id="radioAudio" preload="none"></audio></div>
-        <div class="card"><h3><span class="zhOnly">賽事管制訊息</span><span class="enOnly">Race Control</span></h3><ul class="rcList" id="rcList"><li><span>—</span><span class="zhOnly">尚無訊息</span><span class="enOnly">No messages yet</span></li></ul></div>
-        <div class="card">
-          <h3><span class="zhOnly">資料來源與即時資料說明</span><span class="enOnly">Data Sources</span></h3>
-          <p class="muted" id="srcNote" style="margin:0 0 8px"><span class="zhOnly">車輛位置、名次、間距與圈速來自 <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>（非官方、社群維護的公開 F1 資料 API）。比賽結束後的資料免費開放，通常賽後不久即可回放；正賽進行中的「即時」資料，OpenF1 只開放給付費帳號。</span><span class="enOnly">Car positions, order, gaps and lap times come from <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>, an unofficial, community-run F1 data API. Data is free once a session ends, so replays are usually available shortly after the race; live data during a race is for paid OpenF1 accounts only.</span></p>
-          <details><summary><span class="zhOnly">我有 OpenF1 付費帳號</span><span class="enOnly">I have a paid OpenF1 account</span></summary>
-            <p class="muted"><span class="zhOnly">貼上 access token 後，正賽進行中就能看到即時位置。token 只會存在這個瀏覽器分頁（sessionStorage），關掉分頁就會清除。</span><span class="enOnly">Paste your access token to see live positions during a race. The token is kept only in this browser tab (sessionStorage) and is cleared when you close it.</span></p>
-            <div style="display:flex;gap:8px"><input class="searchBox" style="margin:0" id="of1Token" type="password" placeholder="OpenF1 access token"><button class="refresh" id="of1TokenBtn" style="color:var(--ink)"><span class="zhOnly">儲存</span><span class="enOnly">Save</span></button></div>
-          </details>
+        <!-- 分析工具：自由選車手、指標與圈數範圍，看整場數據 -->
+        <div class="card benchCard" id="benchCard">
+          <div class="deepHead"><h3><span class="zhOnly">分析工具</span><span class="enOnly">Analysis Tool</span></h3><span class="muted"><span class="zhOnly">看整場比賽（不跟回放時間走），最多選 6 位車手</span><span class="enOnly">Whole race (not tied to the replay time), up to 6 drivers</span></span></div>
+          <div class="benchGrid">
+            <div class="benchSide">
+              <div class="benchChips" id="benchChips"></div>
+              <div class="benchQuick"><button type="button" data-q="top3"><span class="zhOnly">前三名</span><span class="enOnly">Podium</span></button><button type="button" data-q="mates"><span class="zhOnly">第一位的隊友</span><span class="enOnly">Add team-mate</span></button><button type="button" data-q="clear"><span class="zhOnly">清除</span><span class="enOnly">Clear</span></button></div>
+              <div class="benchMetrics" id="benchMetrics"></div>
+              <label class="benchOpt"><input type="checkbox" id="benchClean" checked> <span class="zhOnly">排除進站圈、出站圈、安全車圈與異常慢的圈</span><span class="enOnly">Exclude pit, out, safety car and unusually slow laps</span></label>
+              <label class="benchOpt"><span class="zhOnly">圈數範圍</span><span class="enOnly">Laps</span> <input type="number" id="benchFrom" min="1" value="1" aria-label="起始圈" data-en-aria-label="From lap"> – <input type="number" id="benchTo" min="1" value="1" aria-label="結束圈" data-en-aria-label="To lap"></label>
+            </div>
+            <div class="benchMain">
+              <div class="chartLegend" id="benchLeg"></div>
+              <div class="chartBox" id="benchChart"></div>
+              <div class="benchInsight" id="benchInsight" hidden></div>
+            </div>
+          </div>
+          <div class="tableWrap benchTableWrap"><table class="benchTable" id="benchTable"></table></div>
+          <p class="muted" style="margin:6px 0 0"><span class="zhOnly">紫色＝所選車手中最好的數字。穩定度＝範圍內乾淨圈的標準差，越小代表每圈越平均。</span><span class="enOnly">Purple marks the best figure among the selected drivers. Consistency is the standard deviation of clean laps in the range; lower means more even laps.</span></p>
+        </div>
+        <!-- 車手積分變化：回放到最後一圈才顯示，避免爆雷 -->
+        <div class="card" id="champCard">
+          <div class="deepHead"><h3><span class="zhOnly">車手積分變化</span><span class="enOnly">Championship Changes</span></h3><span class="muted"><span class="zhOnly">本站賽前 → 賽後</span><span class="enOnly">Before → after this race</span></span></div>
+          <div id="dChamp"></div>
         </div>
       </div>
     </section>
@@ -2747,7 +2866,7 @@
       clearInterval(live.pollTimer);
       const sess = live.sessions.find((x) => x.session_key === key);
       Object.assign(live, { pits: [], radios: [], pitPath: false, redActive: false, session: sess, drivers: {}, loc: {}, iv: {}, pos: [], laps: {}, stints: {}, rc: [], chunks: new Set(), loading: new Set(), map: null, totalLaps: 0 });
-      telReset(); renderTel(true); drawCmp();
+      telReset(); renderTel(true); drawCmp(); deepReset();
       live.isLive = Date.now() < new Date(sess.date_end).getTime() + 30 * 60000;
       $('#modeBadge').textContent = live.isLive ? 'LIVE' : L('回放', 'Replay');
       $('#modeBadge').classList.toggle('live', live.isLive);
@@ -2762,6 +2881,8 @@
         const pits = await of1(`pit?session_key=${key}`);
         const radios = await of1(`team_radio?session_key=${key}`);
         live.pits = pits.filter((p) => p.date && p.lap_number > 1).map((p) => ({ n: p.driver_number, ts: Date.parse(p.date), dur: (p.lane_duration || p.pit_duration || 25) * 1000 }));
+        // 進站紀錄（顯示用）：停車秒數＝車位靜止換胎時間，維修區秒數＝進出維修區的總時間
+        live.pitList = pits.filter((p) => p.date).map((p) => ({ n: p.driver_number, ts: Date.parse(p.date), lap: p.lap_number, stop: p.stop_duration || null, lane: p.lane_duration || p.pit_duration || null })).sort((a, b) => a.ts - b.ts);
         live.radios = radios.map((r) => ({ n: r.driver_number, ts: Date.parse(r.date), url: r.recording_url })).sort((a, b) => a.ts - b.ts);
         if (myReq !== live.reqId) return;
         drivers.forEach((d) => { live.drivers[d.driver_number] = d; });
@@ -2777,6 +2898,7 @@
         const ends = laps.filter((l) => l.date_start && l.lap_duration).map((l) => Date.parse(l.date_start) + l.lap_duration * 1000);
         live.t1 = live.isLive ? Date.now() : (ends.length ? Math.max(...ends) + 30000 : Date.parse(sess.date_end));
         live.totalLaps = Math.max(0, ...laps.map((l) => l.lap_number));
+        deepPrep();
         if (!drivers.length || !lap1.length) { setLiveMsg(live.isLive ? L('比賽即將開始或即時資料尚未開放（OpenF1 的即時資料需要付費帳號）。比賽結束後即可回放。', 'The race is about to start or live data isn’t available yet (OpenF1 live data needs a paid account). The replay will be available after the race.') : L('這場比賽目前沒有可用的資料。', 'No data is available for this race yet.')); return; }
         await buildOutline(key, myReq);
         await buildPitLane(key, myReq);
@@ -2789,7 +2911,11 @@
         await ensureChunks(live.t);
         setLiveMsg('');
         if (live.map) renderMapLegend();
+        $('#raceStrip').hidden = false;
+        $('#deepSection').hidden = live.isLive;
+        if (!live.isLive) benchInit();
         drawLive(true);
+        fetchDeepExtras(key, myReq);
         if (live.isLive) { startLivePolling(); playLive(); }
       } catch (e) {
         if (e.auth && myReq === live.reqId) { tel.msg = telMsgs.auth; renderTel(true); }
@@ -3024,6 +3150,7 @@
       if (document.activeElement !== slider) slider.value = Math.round((t - live.t0) / 1000);
       // 車手遙測跟著回放時間更新
       telEnsure(t); renderTel(force);
+      renderDeep(force);
     }
     // 到時間 t 為止：全場與每位車手的最快區段、最快單圈（只算已經跑完的）
     function bestsAt(t) {
@@ -3058,21 +3185,28 @@
       const lead = rows[0] ? rows[0].lapNo : 0;
       const t = live.t;
       const b = bestsAt(t);
+      const fastStop = (live.pitList || []).filter((p) => p.ts <= t && p.stop).sort((x, y) => x.stop - y.stop)[0] || null;
       $('#lapInfo').textContent = L(`第 ${Math.min(Math.max(lead, 0), live.totalLaps || lead)} / ${live.totalLaps || '—'} 圈`, `Lap ${Math.min(Math.max(lead, 0), live.totalLaps || lead)} / ${live.totalLaps || '—'}`);
-      $('#timingTable').innerHTML = `<thead><tr><th>${L('名次', 'Pos')}</th><th>${L('車手', 'Driver')}</th><th class="num">${gapMode === 'int' ? L('與前車差距', 'Interval') : L('與領先差距', 'Gap')}</th><th class="num">${L('上一圈', 'Last')}</th><th class="num">${L('最快圈', 'Best')}</th><th class="sec"><span class="secKey" style="background:var(--sec1)"></span>S1</th><th class="sec"><span class="secKey" style="background:var(--sec2)"></span>S2</th><th class="sec"><span class="secKey" style="background:var(--sec3)"></span>S3</th><th>${L('輪胎', 'Tyre')}</th></tr></thead><tbody>${rows.filter((r) => r.pos < 99).map((r) => {
+      $('#timingTable').innerHTML = `<thead><tr><th>${L('名次', 'Pos')}</th><th title="${L('與起跑名次相比', 'Compared with the starting position')}">±</th><th>${L('車手', 'Driver')}</th><th class="num">${gapMode === 'int' ? L('與前車差距', 'Interval') : L('與領先差距', 'Gap')}</th><th class="num">${L('上一圈', 'Last')}</th><th class="num">${L('最快圈', 'Best')}</th><th class="sec"><span class="secKey" style="background:var(--sec1)"></span>S1</th><th class="sec"><span class="secKey" style="background:var(--sec2)"></span>S2</th><th class="sec"><span class="secKey" style="background:var(--sec3)"></span>S3</th><th>${L('輪胎', 'Tyre')}</th><th class="num" title="${L('進站次數・上次停車秒數', 'Pit stops · last stationary time')}">${L('進站', 'Pits')}</th></tr></thead><tbody>${rows.filter((r) => r.pos < 99).map((r) => {
         const c = r.stint ? (tyreColor[r.stint.compound] || '#999') : '#999';
+        const myPits = pitsBefore(r.dr.driver_number, t); const lastPit = myPits[myPits.length - 1];
+        const sp = live.startPos && live.startPos[r.dr.driver_number]; const dlt = sp && r.status !== 'dnf' ? sp - r.pos : 0;
         const battle = gapMode === 'int' && r.pos > 1 && typeof r.int === 'number' && r.int > 0 && r.int < 1 && r.status === 'run';
         const my = b.mine[r.dr.driver_number] || { lap: Infinity };
         const best = isFinite(my.lap) ? my.lap : null;
         const lastCls = r.prev && r.prev.is_pit_out_lap ? '' : bestCls(r.last, b.all.lap, my.lap);
         return `<tr class="${r.status === 'dnf' ? 'out' : ''} ${battle ? 'battle' : ''} ${r.dr.driver_number === tel.n ? 'telSel' : ''}" data-n="${r.dr.driver_number}"><td class="pos">${r.pos}</td>
+          <td><span class="posDelta ${dlt > 0 ? 'up' : dlt < 0 ? 'down' : 'same'}">${dlt > 0 ? '▲' + dlt : dlt < 0 ? '▼' + -dlt : '–'}</span></td>
           <td class="drv"><span class="teamDot" style="background:#${r.dr.team_colour || '999'}"></span>${escapeHtml(r.dr.name_acronym)} <span class="muted hideSm hideMd" style="font-weight:500;font-family:var(--sans)">${escapeHtml(r.dr.last_name || '')}</span>${r.pit && r.status === 'run' ? '<span class="pitTag">PIT</span>' : ''}${r.status === 'dnf' ? '<span class="outTag">DNF</span>' : ''}${r.status === 'fin' ? `<span class="finTag" title="${L('已完賽', 'Finished')}">🏁</span>` : ''}${battle ? `<span class="battleTag" title="${L('與前車 1 秒內', 'Within 1 s of the car ahead')}">${L('纏鬥', 'Battle')}</span>` : ''}</td>
           <td class="num">${r.pos === 1 ? L('領先', 'Leader') : fmtGap(gapMode === 'int' ? r.int : r.gap)}</td>
           <td class="num"><span class="${lastCls}">${fmtLap(r.last)}</span></td>
           <td class="num">${best && best <= b.all.lap ? `<span class="bestPill" title="${L('全場最快圈', 'Fastest lap overall')}">${fmtLap(best)}</span>` : fmtLap(best)}</td>
           ${[0, 1, 2].map((k) => sectorCell(r, k, t, b)).join('')}
-          <td>${r.stint ? `<span class="tyreDot" style="border-color:${c}">${(r.stint.compound || '?')[0]}</span> <span class="muted">${r.tyreAge ?? ''}</span>` : '—'}</td></tr>`;
+          <td>${r.stint ? `<span class="tyreDot" style="border-color:${c}">${(r.stint.compound || '?')[0]}</span> <span class="muted">${r.tyreAge ?? ''}</span>` : '—'}</td>
+          <td class="num">${myPits.length}${lastPit && lastPit.stop ? ` <span class="muted ${fastStop && lastPit.stop === fastStop.stop ? 'stopFast' : ''}">${lastPit.stop.toFixed(1)}${L(' 秒', 's')}</span>` : ''}</td></tr>`;
       }).join('')}</tbody>`;
+      renderRaceStrip(t, b, fastStop);
+      renderDrvCard(rows);
       // 賽事管制：最新旗號與訊息
       const idx = lastBefore(live.rc, live.t);
       const recent = live.rc.slice(0, idx + 1);
@@ -3453,6 +3587,401 @@
     }
     ['#cmpA', '#cmpB'].forEach((id, k) => $(id).addEventListener('change', (e) => { tel.cmp[k] = e.target.value === '' ? null : Number(e.target.value); updateCmp(); }));
 
+    /* ================= 深入數據：賽況資訊列、車手資料卡、名次／輪胎／進站／天氣／圈速／差距、分析工具 ================= */
+    const deep = { lastN: -1, picked: new Set(), drvSig: '', benchKey: null, benchSel: [], benchMetric: 'pace' };
+    const tyreNames = { SOFT: ['軟胎', 'Soft'], MEDIUM: ['中性胎', 'Medium'], HARD: ['硬胎', 'Hard'], INTERMEDIATE: ['半雨胎', 'Intermediate'], WET: ['全雨胎', 'Wet'] };
+    const tyreName = (c) => (tyreNames[c] ? L(tyreNames[c][0], tyreNames[c][1]) : (c || '?'));
+    const tyreBadge = (c) => `<span class="tyreDot" style="border-color:${tyreColor[c] || '#999'}" title="${tyreName(c)}">${(c || '?')[0]}</span>`;
+    const secTxt = (v) => (v == null ? '—' : v.toFixed(1) + L(' 秒', 's'));
+    const median = (a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); const k = s.length >> 1; return s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2; };
+    const niceTicks = (lo, hi, step) => { const a = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) a.push(+v.toFixed(3)); return a; };
+    const drvColor = (n) => '#' + ((live.drivers[n] || {}).team_colour || '888');
+    const drvAcr = (n) => (live.drivers[n] || {}).name_acronym || String(n);
+    // 同一張圖裡顏色重複（隊友）時，後面那位改用虛線
+    const dashFor = (ns) => ns.map((n, i) => (ns.slice(0, i).some((k) => drvColor(k).toLowerCase() === drvColor(n).toLowerCase()) ? '5 3' : ''));
+    const legendHtml = (series) => series.map((s) => `<span><svg width="22" height="10"><line x1="1" y1="5" x2="21" y2="5" stroke="${s.color}" stroke-width="3" stroke-linecap="round" ${s.dash ? 'stroke-dasharray="4 3"' : ''}/></svg>${escapeHtml(s.label)}</span>`).join('');
+
+    function deepReset() {
+      Object.assign(deep, { lastN: -1, drvSig: '' });
+      deep.picked.clear();
+      Object.assign(live, { lapEnd: null, lapBy: {}, posByLap: [], startPos: {}, scRanges: [], weather: [], results: {}, champ: {}, pitList: [] });
+      $('#deepSection').hidden = true; $('#raceStrip').hidden = true; $('#drvCard').hidden = true;
+    }
+    // 載入場次後整理：每圈「領先者跑完」的時刻、每圈結束時的名次、起跑名次、安全車圈數
+    function deepPrep() {
+      const T = live.totalLaps;
+      live.lapBy = {};
+      Object.entries(live.laps).forEach(([n, a]) => {
+        const by = live.lapBy[n] = {};
+        a.forEach((l, i) => {
+          // 少數圈沒有圈速：用下一圈的起點當作結束
+          const next = a[i + 1];
+          by[l.lap_number] = { ...l, end: l.end || (next && next.ts && next.lap_number === l.lap_number + 1 ? next.ts : null) };
+        });
+      });
+      const start = live.t0 + 60000;
+      live.lapEnd = [start];
+      for (let k = 1; k <= T; k++) {
+        const ends = Object.values(live.lapBy).map((b) => b[k] && b[k].end).filter(Boolean);
+        live.lapEnd[k] = ends.length ? Math.min(...ends) : live.lapEnd[k - 1];
+      }
+      const posAt = (t) => { const m = {}; for (const p of live.pos) { if (p.ts > t) break; m[p.driver_number] = p.position; } return m; };
+      live.startPos = posAt(start);
+      live.posByLap = live.lapEnd.map((t, k) => posAt(k ? t + 500 : start));
+      live.scRanges = [];
+      let open = null;
+      live.rc.filter((r) => r.category === 'SafetyCar').forEach((r) => {
+        const msg = r.message || '';
+        if (/DEPLOYED/.test(msg) && !open) open = { from: r.lap_number || 1, vsc: /VSC|VIRTUAL/.test(msg) };
+        else if (/ENDING|IN THIS LAP/.test(msg) && open) { open.to = r.lap_number || open.from; live.scRanges.push(open); open = null; }
+      });
+      if (open) { open.to = T; live.scRanges.push(open); }
+    }
+    // 天氣、賽果、積分：不影響回放，晚一點再抓，失敗就略過
+    async function fetchDeepExtras(key, myReq) {
+      try {
+        const wx = await of1(`weather?session_key=${key}`);
+        if (myReq !== live.reqId) return;
+        // 偶爾會有溫度為 0 的壞資料，直接略過
+        live.weather = wx.filter((w) => w.track_temperature > 0 && w.air_temperature > 0).map((w) => ({ ...w, ts: Date.parse(w.date) })).sort((a, b) => a.ts - b.ts);
+        const res = await of1(`session_result?session_key=${key}`);
+        if (myReq !== live.reqId) return;
+        live.results = {}; res.forEach((r) => { live.results[r.driver_number] = r; });
+        const ch = await of1(`championship_drivers?session_key=${key}`);
+        if (myReq !== live.reqId) return;
+        live.champ = {}; ch.forEach((c) => { live.champ[c.driver_number] = c; });
+      } catch (e) { /* 抓不到時這幾張卡片顯示說明 */ }
+      if (myReq === live.reqId) { renderDeep(true); renderBench(); }
+    }
+    const pitsBefore = (n, t) => (live.pitList || []).filter((p) => p.n === n && p.ts <= t);
+    const scAt = (k) => (live.scRanges || []).find((r) => k >= r.from && k <= r.to) || null;
+    // 回放時間 t 時，領先者已經跑完幾圈
+    function lapAt(t) {
+      const a = live.lapEnd || [];
+      let k = 0;
+      while (k + 1 < a.length && a[k + 1] <= t) k++;
+      return k;
+    }
+    function weatherAt(t) {
+      const w = live.weather || [];
+      const i = lastBefore(w, t);
+      return i >= 0 ? w[i] : w[0] || null;
+    }
+    // 某位車手的圈速：可排除出站圈、進站圈、安全車圈與異常慢的圈
+    function lapSeries(n, { from = 1, upTo = 999, clean = true } = {}) {
+      const pitLaps = new Set((live.pitList || []).filter((p) => p.n === n).map((p) => p.lap));
+      let out = (live.laps[n] || []).filter((l) => l.lap_duration && l.lap_number > 1 && l.lap_number >= from && l.lap_number <= upTo);
+      if (clean) {
+        out = out.filter((l) => !l.is_pit_out_lap && !pitLaps.has(l.lap_number) && !scAt(l.lap_number));
+        const med = median(out.map((l) => l.lap_duration));
+        out = out.filter((l) => l.lap_duration < med * 1.07);
+      }
+      return out.map((l) => [l.lap_number, l.lap_duration]);
+    }
+
+    // 賽況資訊列
+    function renderRaceStrip(t, b, fastStop) {
+      const el = $('#raceStrip');
+      if (relay.on) { el.hidden = true; return; }
+      const w = weatherAt(t);
+      let bestN = null;
+      if (isFinite(b.all.lap)) bestN = Object.keys(b.mine).find((n) => b.mine[n].lap === b.all.lap);
+      const bestLap = bestN ? (live.laps[bestN] || []).find((l) => l.lap_duration === b.all.lap) : null;
+      const nPits = (live.pitList || []).filter((p) => p.ts <= t).length;
+      el.innerHTML = (w ? `<span>🌡 ${L('賽道', 'Track')} <b>${w.track_temperature.toFixed(1)}°C</b>・${L('氣溫', 'Air')} <b>${w.air_temperature.toFixed(1)}°C</b>・${L('濕度', 'Humidity')} ${Math.round(w.humidity)}%${w.rainfall ? `・🌧 ${L('下雨', 'Rain')}` : ''}</span>` : '')
+        + (bestN ? `<span>⏱ ${L('全場最快圈', 'Fastest lap')} <b>${escapeHtml(drvAcr(Number(bestN)))} ${fmtLap(b.all.lap)}</b>${bestLap ? L(`（第 ${bestLap.lap_number} 圈）`, ` (lap ${bestLap.lap_number})`) : ''}</span>` : '')
+        + (fastStop ? `<span>🔧 ${L('最快停車', 'Fastest stop')} <b>${escapeHtml(drvAcr(fastStop.n))} ${secTxt(fastStop.stop)}</b>${L(`（第 ${fastStop.lap} 圈）`, ` (lap ${fastStop.lap})`)}</span>` : `<span>🔧 ${L('還沒有人進站', 'No pit stops yet')}</span>`)
+        + `<span>🛞 ${L('已進站', 'Pit stops')} <b>${nPits}</b>${L(' 次', '')}</span>`;
+    }
+
+    // 車手資料卡：名次、統計、輪胎策略與進站紀錄（只列到目前回放時間為止）
+    function renderDrvCard(rows) {
+      const card = $('#drvCard');
+      const n = tel.n;
+      const r = n != null && rows.find((x) => x.dr.driver_number === n);
+      if (relay.on || !r) { card.hidden = true; deep.drvSig = ''; return; }
+      const t = live.t;
+      const pits = pitsBefore(n, t);
+      const sig = [lang, n, r.lapNo, pits.length, r.pos, r.status, live.session.session_key].join('|');
+      if (sig === deep.drvSig) return;
+      deep.drvSig = sig;
+      card.hidden = false;
+      const dr = r.dr;
+      const done = (live.laps[n] || []).filter((l) => l.end && l.end <= t);
+      const best = Math.min(...done.filter((l) => l.lap_duration && !l.is_pit_out_lap).map((l) => l.lap_duration));
+      const clean = lapSeries(n, { upTo: done.length ? done[done.length - 1].lap_number : 0 });
+      const avg = clean.length ? clean.reduce((a, p) => a + p[1], 0) / clean.length : null;
+      const top = Math.max(0, ...done.map((l) => l.st_speed || 0));
+      const stopSum = pits.reduce((a, p) => a + (p.stop || 0), 0);
+      const sp = live.startPos[n]; const dlt = sp && r.status !== 'dnf' ? sp - r.pos : 0;
+      const stints = live.stints[n] || [];
+      card.style.setProperty('--team', drvColor(n));
+      card.innerHTML = `<div class="drvHead"><div class="big">${r.status === 'dnf' ? 'DNF' : 'P' + r.pos}</div><div><div class="nm">${escapeHtml(drName(dr))}</div><div class="muted">${escapeHtml(dr.team_name || '')}${sp ? `・${L('起跑', 'Started')} P${sp}` : ''} ${dlt > 0 ? `<span class="posDelta up">▲${dlt}</span>` : dlt < 0 ? `<span class="posDelta down">▼${-dlt}</span>` : ''}</div></div></div>
+        <div class="statGrid"><div><span>${L('最快圈', 'Best lap')}</span><b>${isFinite(best) ? fmtLap(best) : '—'}</b></div><div><span>${L('平均圈速（不含進站、安全車圈）', 'Average (clean laps)')}</span><b>${avg ? fmtLap(avg) : '—'}</b></div><div><span>${L('最高尾速', 'Top speed (finish line)')}</span><b>${top ? top + ' km/h' : '—'}</b></div><div><span>${L('停車時間合計', 'Total stationary time')}</span><b>${stopSum ? secTxt(stopSum) : '—'}</b></div></div>
+        <h4>${L('輪胎策略與進站', 'Tyres and pit stops')}</h4><div class="drvStrat"></div>
+        <ul class="pitList">${pits.length ? pits.map((p) => { const next = stints.find((st) => st.lap_start === p.lap + 1); return `<li><span class="muted">${L(`第 ${p.lap} 圈`, `Lap ${p.lap}`)}</span><span>${L('停車', 'Stop')} <span class="sec">${p.stop ? p.stop.toFixed(1) : '—'}</span>${L(' 秒', 's')}・${L('維修區', 'Pit lane')} ${secTxt(p.lane)}</span><span>${next ? tyreBadge(next.compound) : ''}</span></li>`; }).join('') : `<li><span></span><span class="muted">${L('到目前為止還沒進站', 'No pit stops so far')}</span><span></span></li>`}</ul>`;
+      tyreStrat(card.querySelector('.drvStrat'), r.lapNo, [n], false);
+    }
+
+    // 輪胎策略圖：每位車手一條，依胎種上色；回放時間之後的部分蓋掉，避免爆雷
+    function tyreStrat(box, N, order, withKey = true) {
+      const T = live.totalLaps || 1;
+      box.innerHTML = `<div class="strat">${order.map((n) => `<div class="who"><i style="background:${drvColor(n)}"></i>${escapeHtml(drvAcr(n))}</div><div class="row">${(live.stints[n] || []).map((st) => {
+        const a = st.lap_start - 1; const b = st.lap_end ?? T;
+        return `<span style="left:${a / T * 100}%;width:${(b - a) / T * 100}%;background:${tyreColor[st.compound] || '#999'}" title="${escapeHtml(drvAcr(n))}：${tyreName(st.compound)}，${L(`第 ${st.lap_start}–${b} 圈，起始胎齡 ${st.tyre_age_at_start} 圈`, `laps ${st.lap_start}–${b}, ${st.tyre_age_at_start} laps old at start`)}">${(b - a) / T > 0.07 ? (st.compound || '?')[0] : ''}</span>`;
+      }).join('')}${N < T ? `<i class="future" style="left:${N / T * 100}%"></i>` : ''}${N > 0 && N < T ? `<i class="now" style="left:${N / T * 100}%"></i>` : ''}</div>`).join('')}</div>`
+        + (withKey ? `<div class="stratKey">${['SOFT', 'MEDIUM', 'HARD', 'INTERMEDIATE', 'WET'].map((c) => `<span><i style="background:${tyreColor[c]}"></i>${tyreName(c)}</span>`).join('')}</div>` : '');
+    }
+
+    // 折線圖：series 為 [{ label, color, dash, pts: [[x, y]], width, opacity, dots }]，y 為 null 時斷開
+    function deepChart(box, o) {
+      const W = box.clientWidth;
+      if (!W) return;
+      const H = o.height || (W < 600 ? 230 : 280);
+      const m = { l: 46, r: 12, t: o.yTitle ? 24 : 12, b: 26 };
+      const xr = (o.xMax - o.xMin) || 1; const yr = (o.yMax - o.yMin) || 1;
+      const x = (v) => m.l + (v - o.xMin) / xr * (W - m.l - m.r);
+      const y = (v) => (o.invertY ? m.t + (v - o.yMin) / yr * (H - m.t - m.b) : m.t + (1 - (v - o.yMin) / yr) * (H - m.t - m.b));
+      let grid = '', axis = '';
+      (o.yTicks || []).forEach((v) => { grid += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/>`; axis += `<text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${o.yFmt ? o.yFmt(v) : v}</text>`; });
+      const xt = o.xTicks || [];
+      const every = Math.max(1, Math.ceil(xt.length / Math.max(2, Math.floor((W - m.l - m.r) / 44))));
+      xt.forEach((v, i) => { if (i % every === 0) axis += `<text x="${x(v)}" y="${H - 6}" text-anchor="middle">${o.xFmt ? o.xFmt(v) : v}</text>`; });
+      const bands = (o.bands || []).map(([a, b]) => `<rect class="scBand" x="${x(a)}" y="${m.t}" width="${Math.max(2, x(b) - x(a))}" height="${H - m.t - m.b}"/>`).join('');
+      const lines = o.series.map((s) => {
+        let d = ''; let pen = false;
+        s.pts.forEach(([px, py]) => { if (py == null) { pen = false; return; } d += `${pen ? 'L' : 'M'}${x(px).toFixed(1)} ${y(py).toFixed(1)}`; pen = true; });
+        return `<path d="${d}" stroke="${s.color}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''} style="stroke-width:${s.width || 2};${s.opacity != null ? `opacity:${s.opacity}` : ''}"/>`
+          + (s.dots ? s.pts.filter((p) => p[1] != null).map((p) => `<circle cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="2.4" fill="${s.color}"/>`).join('') : '');
+      }).join('');
+      const now = o.now != null ? `<line class="nowLine" x1="${x(o.now)}" x2="${x(o.now)}" y1="${m.t}" y2="${H - m.b}"/>` : '';
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${escapeHtml(o.title || '')}"><g class="grid">${grid}</g>${bands}<g class="axis">${axis}${o.yTitle ? `<text x="2" y="${m.t - 12}">${escapeHtml(o.yTitle)}</text>` : ''}</g><g class="series">${lines}</g>${now}
+        <g class="hov" style="display:none"><line class="cross" y1="${m.t}" y2="${H - m.b}"/></g><rect class="hit" x="${m.l}" y="0" width="${W - m.l - m.r}" height="${H}" fill="transparent"/></svg><div class="chartTip"></div>`;
+      const hov = box.querySelector('.hov'); const tip = box.querySelector('.chartTip'); const hit = box.querySelector('.hit');
+      const nearest = (pts, xv) => { if (!pts.length) return null; let lo = 0, hi = pts.length - 1; while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (pts[mid][0] < xv) lo = mid; else hi = mid; } return Math.abs(pts[lo][0] - xv) <= Math.abs(pts[hi][0] - xv) ? pts[lo] : pts[hi]; };
+      const leave = () => { hov.style.display = 'none'; tip.style.display = 'none'; };
+      const move = (ev) => {
+        const rect = box.getBoundingClientRect();
+        const px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+        const xv = o.xMin + (px - m.l) / (W - m.l - m.r) * xr;
+        const hits = o.series.map((s) => ({ s, p: nearest(s.pts.filter((q) => q[1] != null), xv) })).filter((h) => h.p && Math.abs(h.p[0] - xv) <= (o.snap ?? xr / 20));
+        if (!hits.length) { leave(); return; }
+        const xs = hits[0].p[0];
+        hov.style.display = '';
+        hov.querySelector('.cross').setAttribute('x1', x(xs)); hov.querySelector('.cross').setAttribute('x2', x(xs));
+        hov.querySelectorAll('circle').forEach((c) => c.remove());
+        hits.forEach((h) => hov.insertAdjacentHTML('beforeend', `<circle class="hoverDot" r="4" cx="${x(h.p[0])}" cy="${y(h.p[1])}" fill="${h.s.color}"/>`));
+        hits.sort((a, b) => (o.invertY ? a.p[1] - b.p[1] : b.p[1] - a.p[1]));
+        tip.innerHTML = `<b>${o.tipTitle ? o.tipTitle(xs) : xs}</b>` + hits.slice(0, 12).map((h) => `<div><span><svg width="14" height="8"><line x1="1" y1="4" x2="13" y2="4" stroke="${h.s.color}" stroke-width="3" ${h.s.dash ? 'stroke-dasharray="3 2"' : ''}/></svg> ${escapeHtml(h.s.label)}</span><b style="display:inline">${o.tipVal ? o.tipVal(h.p[1]) : h.p[1]}</b></div>`).join('') + (hits.length > 12 ? `<div class="muted">${L(`…還有 ${hits.length - 12} 位`, `…and ${hits.length - 12} more`)}</div>` : '');
+        tip.style.display = 'block';
+        const left = x(xs) + 14 + tip.offsetWidth > W ? x(xs) - 14 - tip.offsetWidth : x(xs) + 14;
+        tip.style.left = Math.max(0, left) + 'px'; tip.style.top = '8px';
+      };
+      hit.addEventListener('mousemove', move); hit.addEventListener('mouseleave', leave);
+      hit.addEventListener('touchstart', move, { passive: true }); hit.addEventListener('touchmove', move, { passive: true });
+    }
+    const lapTitle = (v) => (v ? L(`第 ${v} 圈`, `Lap ${v}`) : L('起跑', 'Start'));
+    const lapTick = (v) => fmtLap(v).slice(0, -4);
+    const scBands = () => (live.scRanges || []).map((r) => [r.from - 0.5, r.to + 0.5]);
+
+    // 深入數據上半部：跟著回放時間（領先者圈數）更新
+    function renderDeep(force) {
+      if (!live.session || relay.on || !live.lapEnd || $('#deepSection').hidden) return;
+      const N = lapAt(live.t);
+      if (!force && N === deep.lastN) return;
+      deep.lastN = N;
+      const T = live.totalLaps; const t = live.t;
+      const rows = standingsAt(t).filter((r) => r.pos < 99);
+      const order = rows.map((r) => r.dr.driver_number);
+      const running = rows.filter((r) => r.status !== 'dnf').map((r) => r.dr.driver_number);
+      const xTicks = niceTicks(0, T, 5);
+      // 名次走勢
+      const dash = dashFor(order);
+      const posSeries = order.map((n, i) => ({ n, label: drvAcr(n), color: drvColor(n), dash: dash[i], pts: live.posByLap.slice(0, N + 1).map((mm, k) => [k, mm[n] ?? null]), width: deep.picked.has(n) ? 3.2 : 1.6, opacity: deep.picked.size && !deep.picked.has(n) ? 0.15 : 1 }));
+      $('#dPosLeg').innerHTML = posSeries.map((s) => `<span class="${!deep.picked.size || deep.picked.has(s.n) ? 'on' : ''}" data-n="${s.n}"><svg width="16" height="10"><line x1="1" y1="5" x2="15" y2="5" stroke="${s.color}" stroke-width="3" ${s.dash ? 'stroke-dasharray="4 3"' : ''}/></svg>${escapeHtml(s.label)}</span>`).join('');
+      deepChart($('#dPosChart'), { title: L('名次走勢', 'Position changes'), series: posSeries, xMin: 0, xMax: T, yMin: 1, yMax: Math.max(20, order.length), invertY: true, yTicks: [1, 5, 10, 15, 20], yFmt: (v) => 'P' + v, xTicks, now: N, bands: scBands(), height: 320, snap: 1, tipTitle: lapTitle, tipVal: (v) => 'P' + v });
+      // 進站排行
+      const pits = (live.pitList || []).filter((p) => p.ts <= t && p.stop).sort((a, b) => a.stop - b.stop).slice(0, 10);
+      const maxStop = Math.max(4, ...pits.map((p) => p.stop));
+      const lanes = (live.pitList || []).filter((p) => p.ts <= t && p.lane).map((p) => p.lane);
+      $('#dPitRank').innerHTML = pits.length ? pits.map((p, i) => `<div class="hbar"><span class="drvName"><i style="background:${drvColor(p.n)}"></i>${escapeHtml(drvAcr(p.n))}</span><div class="track"><i style="width:${p.stop / maxStop * 100}%;background:${i ? drvColor(p.n) : 'var(--purpleBest)'}"></i></div><b>${secTxt(p.stop)}</b></div>`).join('')
+        + `<p class="muted" style="margin:8px 0 0">${L('停車秒數＝車子在車位靜止換胎的時間。', 'Stationary time is how long the car sits in its pit box.')}${lanes.length ? L(`從進入到離開維修區的時間中位數約 ${median(lanes).toFixed(1)} 秒。`, ` The median time through the pit lane is about ${median(lanes).toFixed(1)}s.`) : ''}</p>`
+        : `<div class="deepEmpty">${L('還沒有車手進站', 'No pit stops yet')}</div>`;
+      // 輪胎策略
+      tyreStrat($('#dStrat'), N, order);
+      // 天氣
+      const wx = (live.weather || []).filter((w) => w.ts >= live.lapEnd[0] && w.ts <= live.lapEnd[T]);
+      if (wx.length > 1) {
+        const toLap = (ts) => { let k = 0; while (k < T && live.lapEnd[k + 1] <= ts) k++; return k + (k < T && live.lapEnd[k + 1] > live.lapEnd[k] ? (ts - live.lapEnd[k]) / (live.lapEnd[k + 1] - live.lapEnd[k]) : 0); };
+        const wxSeries = [{ label: L('賽道溫度', 'Track'), color: '#ff7a1a', pts: wx.map((w) => [toLap(w.ts), w.track_temperature]) }, { label: L('氣溫', 'Air'), color: '#4a9dff', pts: wx.map((w) => [toLap(w.ts), w.air_temperature]) }];
+        const tv = wx.flatMap((w) => [w.track_temperature, w.air_temperature]);
+        const lo = Math.floor(Math.min(...tv) - 1), hi = Math.ceil(Math.max(...tv) + 1);
+        $('#dWxLeg').innerHTML = legendHtml(wxSeries);
+        deepChart($('#dWxChart'), { title: L('天氣', 'Weather'), series: wxSeries, xMin: 0, xMax: T, yMin: lo, yMax: hi, yTicks: niceTicks(lo, hi, hi - lo > 12 ? 4 : 2), yFmt: (v) => v + '°', xTicks: niceTicks(0, T, 10), now: N, height: 170, snap: 2, tipTitle: (v) => L(`約第 ${Math.round(v)} 圈`, `Around lap ${Math.round(v)}`), tipVal: (v) => v.toFixed(1) + '°C' });
+        const w = weatherAt(t);
+        const dirs = L('北,東北,東,東南,南,西南,西,西北', 'N,NE,E,SE,S,SW,W,NW').split(',');
+        $('#dWxNums').innerHTML = `<div>${L('濕度', 'Humidity')} <b>${Math.round(w.humidity)}%</b></div><div>${L('風速', 'Wind')} <b>${w.wind_speed.toFixed(1)} m/s</b> ${dirs[Math.round(w.wind_direction / 45) % 8]}</div><div>${L('降雨', 'Rain')} <b>${w.rainfall ? L('有', 'Yes') : L('無', 'No')}</b></div><div>${L('氣壓', 'Pressure')} <b>${w.pressure ? Math.round(w.pressure) + ' hPa' : '—'}</b></div>`;
+      } else { $('#dWxLeg').innerHTML = ''; $('#dWxNums').innerHTML = ''; $('#dWxChart').innerHTML = `<div class="deepEmpty">${L('天氣資料載入中或沒有資料', 'Weather data is loading or unavailable')}</div>`; }
+      // 圈速走勢：目前前五名
+      const top5 = running.slice(0, 5); const d5 = dashFor(top5);
+      const pace = top5.map((n, i) => ({ label: drvAcr(n), color: drvColor(n), dash: d5[i], pts: lapSeries(n, { upTo: N }) }));
+      const pv = pace.flatMap((s) => s.pts.map((p) => p[1]));
+      $('#dPaceLeg').innerHTML = legendHtml(pace);
+      if (pv.length) { const lo = Math.floor(Math.min(...pv) - 0.3), hi = Math.ceil(Math.max(...pv) + 0.3); deepChart($('#dPaceChart'), { title: L('圈速走勢', 'Lap times'), series: pace, xMin: 1, xMax: T, yMin: lo, yMax: hi, invertY: true, yTicks: niceTicks(lo, hi, hi - lo > 8 ? 2 : 1), yFmt: lapTick, xTicks, now: N, bands: scBands(), snap: 1, tipTitle: lapTitle, tipVal: fmtLap }); }
+      else $('#dPaceChart').innerHTML = `<div class="deepEmpty">${L('跑完幾圈後顯示', 'Shown after a few laps')}</div>`;
+      // 與領先差距：目前前十名
+      const top10 = running.slice(0, 10); const d10 = dashFor(top10);
+      const gaps = top10.map((n, i) => ({ label: drvAcr(n), color: drvColor(n), dash: d10[i], pts: Array.from({ length: N }, (_, k) => { const l = (live.lapBy[n] || {})[k + 1]; const g = l && l.end ? (l.end - live.lapEnd[k + 1]) / 1000 : null; return [k + 1, g != null && g < 120 ? g : null]; }) }));
+      const gv = gaps.flatMap((s) => s.pts.map((p) => p[1]).filter((v) => v != null));
+      $('#dGapLeg').innerHTML = legendHtml(gaps);
+      if (gv.length) { const hi = Math.ceil(Math.max(5, ...gv) / 10) * 10; deepChart($('#dGapChart'), { title: L('與領先差距', 'Gap to leader'), series: gaps, xMin: 1, xMax: T, yMin: 0, yMax: hi, invertY: true, yTicks: niceTicks(0, hi, hi > 60 ? 20 : 10), yFmt: (v) => (v ? '+' + v + 's' : '0'), xTicks, now: N, bands: scBands(), snap: 1, tipTitle: lapTitle, tipVal: (v) => (v < 0.001 ? L('領先', 'Leader') : '+' + v.toFixed(1) + L(' 秒', 's')) }); }
+      else $('#dGapChart').innerHTML = `<div class="deepEmpty">${L('跑完第一圈後顯示', 'Shown after lap 1')}</div>`;
+      renderChamp(N);
+    }
+    // 積分變化：回放到最後一圈才顯示
+    function renderChamp(N) {
+      const box = $('#dChamp');
+      if (N < live.totalLaps) { box.innerHTML = `<div class="deepEmpty">🏁 ${L('回放到最後一圈後揭曉，避免爆雷', 'Revealed when the replay reaches the final lap, to avoid spoilers')}</div>`; return; }
+      const rows = Object.values(live.champ || {}).filter((c) => live.drivers[c.driver_number]).sort((a, b) => a.position_current - b.position_current).slice(0, 10);
+      if (!rows.length) { box.innerHTML = `<div class="deepEmpty">${L('這場比賽沒有積分資料', 'No championship data for this race')}</div>`; return; }
+      box.innerHTML = `<div class="tableWrap" style="overflow-x:auto"><table class="benchTable"><thead><tr><th>${L('排名', 'Pos')}</th><th>${L('車手', 'Driver')}</th><th class="num">${L('賽前', 'Before')}</th><th class="num">${L('本站', 'This race')}</th><th class="num">${L('賽後', 'After')}</th><th>${L('排名變化', 'Change')}</th></tr></thead><tbody>${rows.map((c) => { const n = c.driver_number; const mv = c.position_start - c.position_current; return `<tr><td class="pos">${c.position_current}</td><td class="drv" style="font-family:var(--display);font-weight:800"><i class="tb" style="background:${drvColor(n)}"></i>${escapeHtml(drvAcr(n))}</td><td class="num">${c.points_start}</td><td class="num"><b>+${c.points_current - c.points_start}</b></td><td class="num"><b>${c.points_current}</b></td><td><span class="posDelta ${mv > 0 ? 'up' : mv < 0 ? 'down' : 'same'}">${mv > 0 ? '▲' + mv : mv < 0 ? '▼' + -mv : '–'}</span></td></tr>`; }).join('')}</tbody></table></div>`;
+    }
+    $('#dPosLeg').addEventListener('click', (e) => {
+      const sp = e.target.closest('span[data-n]'); if (!sp) return;
+      const n = Number(sp.dataset.n);
+      if (deep.picked.has(n)) deep.picked.delete(n); else deep.picked.add(n);
+      renderDeep(true);
+    });
+
+    // 分析工具：看整場比賽，自由選車手、指標與圈數範圍
+    const benchMetrics = [
+      ['pace', ['圈速走勢', 'Lap times'], ['每圈時間，看節奏與輪胎衰退', 'Every lap, to see pace and tyre wear']],
+      ['gap', ['與領先差距', 'Gap to leader'], ['每圈結束時落後領先者幾秒', 'Seconds behind the leader at the end of each lap']],
+      ['pos', ['名次走勢', 'Positions'], ['每圈結束時的名次', 'Position at the end of each lap']],
+      ['deg', ['輪胎衰退', 'Tyre degradation'], ['圈速對胎齡，每段輪胎分開畫', 'Lap time against tyre age, one line per stint']],
+      ['trap', ['測速點', 'Speed traps'], ['兩個測速點與終點直線的最高速度', 'Top speeds at the two speed traps and the finish line']],
+    ];
+    function finalOrder() {
+      const res = live.results || {};
+      const fin = {}; live.pos.forEach((p) => { fin[p.driver_number] = p.position; });
+      const rk = (n) => (res[n] ? (res[n].position || 100 - (res[n].number_of_laps || 0) / 1000) : fin[n] || 99);
+      return Object.keys(live.drivers).map(Number).sort((a, b) => rk(a) - rk(b));
+    }
+    function benchInit() {
+      const key = live.session.session_key;
+      if (deep.benchKey !== key) {
+        deep.benchKey = key;
+        deep.benchSel = deep.benchSel.filter((n) => live.drivers[n]);
+        if (!deep.benchSel.length) deep.benchSel = finalOrder().slice(0, 3);
+        $('#benchFrom').value = 1; $('#benchTo').value = live.totalLaps;
+        $('#benchFrom').max = $('#benchTo').max = live.totalLaps;
+      }
+      $('#benchMetrics').innerHTML = benchMetrics.map(([k, t, d]) => `<label><input type="radio" name="benchMetric" value="${k}" ${k === deep.benchMetric ? 'checked' : ''}><span>${L(t[0], t[1])}<small>${L(d[0], d[1])}</small></span></label>`).join('');
+      renderBench();
+    }
+    const benchRange = () => { const a = Math.max(1, Number($('#benchFrom').value) || 1); const b = Math.min(live.totalLaps, Number($('#benchTo').value) || live.totalLaps); return [Math.min(a, b), Math.max(a, b)]; };
+    function renderBench() {
+      if (!live.session || relay.on || !live.lapEnd) return;
+      const sel = deep.benchSel; const metric = deep.benchMetric;
+      $('#benchChips').innerHTML = finalOrder().map((n) => `<button type="button" data-n="${n}" class="${sel.includes(n) ? 'on' : ''}" style="--c:${drvColor(n)}" title="${escapeHtml(drName(live.drivers[n]))}">${escapeHtml(drvAcr(n))}</button>`).join('');
+      const [a, b] = benchRange(); const clean = $('#benchClean').checked;
+      const box = $('#benchChart'); const dash = dashFor(sel);
+      const base = (n, i) => ({ label: drvAcr(n), color: drvColor(n), dash: dash[i] });
+      const xTicks = niceTicks(a, b, b - a > 30 ? 5 : 2);
+      let insight = '';
+      $('#benchLeg').innerHTML = '';
+      if (!sel.length) box.innerHTML = `<div class="deepEmpty">${L('從左邊選至少一位車手', 'Pick at least one driver on the left')}</div>`;
+      else if (metric === 'pace') {
+        const series = sel.map((n, i) => ({ ...base(n, i), pts: lapSeries(n, { from: a, upTo: b, clean }), dots: true }));
+        const v = series.flatMap((s) => s.pts.map((p) => p[1]));
+        if (!v.length) box.innerHTML = `<div class="deepEmpty">${L('範圍內沒有圈速資料', 'No lap times in this range')}</div>`;
+        else {
+          const lo = Math.floor(Math.min(...v) - 0.3), hi = Math.ceil(Math.max(...v) + 0.3);
+          deepChart(box, { title: L('圈速走勢', 'Lap times'), series, xMin: a, xMax: b, yMin: lo, yMax: hi, invertY: true, yTicks: niceTicks(lo, hi, hi - lo > 8 ? 2 : 1), yFmt: lapTick, xTicks, bands: scBands(), height: 340, snap: 1, tipTitle: lapTitle, tipVal: fmtLap });
+          $('#benchLeg').innerHTML = legendHtml(series);
+          const avg = series.filter((s) => s.pts.length).map((s) => ({ s, v: s.pts.reduce((t, p) => t + p[1], 0) / s.pts.length })).sort((x, y) => x.v - y.v);
+          if (avg.length > 1) { const f = avg[0], sl = avg[avg.length - 1]; insight = L(`第 ${a}–${b} 圈的乾淨圈平均，<b>${escapeHtml(f.s.label)}</b> 最快（${fmtLap(f.v)}），比 <b>${escapeHtml(sl.s.label)}</b> 每圈快 <b>${(sl.v - f.v).toFixed(3)}</b> 秒。`, `On clean laps ${a}–${b}, <b>${escapeHtml(f.s.label)}</b> averaged fastest (${fmtLap(f.v)}), <b>${(sl.v - f.v).toFixed(3)}</b>s a lap quicker than <b>${escapeHtml(sl.s.label)}</b>.`); }
+        }
+      } else if (metric === 'gap') {
+        const series = sel.map((n, i) => ({ ...base(n, i), pts: Array.from({ length: b - a + 1 }, (_, k) => { const lap = a + k; const l = (live.lapBy[n] || {})[lap]; const g = l && l.end ? (l.end - live.lapEnd[lap]) / 1000 : null; return [lap, g != null && g < 120 ? g : null]; }) }));
+        const v = series.flatMap((s) => s.pts.map((p) => p[1]).filter((x) => x != null));
+        const hi = Math.ceil(Math.max(5, ...v) / 10) * 10;
+        deepChart(box, { title: L('與領先差距', 'Gap to leader'), series, xMin: a, xMax: b, yMin: 0, yMax: hi, invertY: true, yTicks: niceTicks(0, hi, hi > 60 ? 20 : 10), yFmt: (x) => (x ? '+' + x + 's' : '0'), xTicks, bands: scBands(), height: 340, snap: 1, tipTitle: lapTitle, tipVal: (x) => (x < 0.001 ? L('領先', 'Leader') : '+' + x.toFixed(2) + L(' 秒', 's')) });
+        $('#benchLeg').innerHTML = legendHtml(series);
+        if (series.length === 2) { const last = (s) => { const p = s.pts.filter((q) => q[1] != null); return p.length ? p[p.length - 1][1] : null; }; const g1 = last(series[0]), g2 = last(series[1]); if (g1 != null && g2 != null) { const ah = g1 < g2 ? series[0] : series[1], bh = ah === series[0] ? series[1] : series[0]; insight = L(`第 ${b} 圈結束時，<b>${escapeHtml(ah.label)}</b> 領先 <b>${escapeHtml(bh.label)}</b> <b>${Math.abs(g1 - g2).toFixed(2)}</b> 秒。`, `At the end of lap ${b}, <b>${escapeHtml(ah.label)}</b> was <b>${Math.abs(g1 - g2).toFixed(2)}</b>s ahead of <b>${escapeHtml(bh.label)}</b>.`); } }
+      } else if (metric === 'pos') {
+        const series = sel.map((n, i) => ({ ...base(n, i), pts: live.posByLap.map((mm, k) => [k, mm[n] ?? null]).filter((p) => p[0] >= a - 1 && p[0] <= b), width: 2.6 }));
+        deepChart(box, { title: L('名次走勢', 'Positions'), series, xMin: a - 1, xMax: b, yMin: 1, yMax: Math.max(20, Object.keys(live.drivers).length), invertY: true, yTicks: [1, 3, 5, 10, 15, 20], yFmt: (x) => 'P' + x, xTicks: niceTicks(a - 1, b, b - a > 30 ? 5 : 2), bands: scBands(), height: 340, snap: 1, tipTitle: lapTitle, tipVal: (x) => 'P' + x });
+        $('#benchLeg').innerHTML = legendHtml(series);
+        insight = series.map((s) => { const p = s.pts.filter((q) => q[1] != null); if (p.length < 2) return ''; const g = p[0][1] - p[p.length - 1][1]; return `<b>${escapeHtml(s.label)}</b> P${p[0][1]} → P${p[p.length - 1][1]}${g > 0 ? L(`（前進 ${g}）`, ` (up ${g})`) : g < 0 ? L(`（後退 ${-g}）`, ` (down ${-g})`) : ''}`; }).filter(Boolean).join(L('；', '; '));
+      } else if (metric === 'deg') {
+        const series = [];
+        sel.forEach((n, i) => {
+          const laps = new Map(lapSeries(n, { from: a, upTo: b, clean }));
+          (live.stints[n] || []).forEach((st) => {
+            const pts = [];
+            for (let lap = st.lap_start; lap <= (st.lap_end ?? live.totalLaps); lap++) if (laps.has(lap)) pts.push([st.tyre_age_at_start + lap - st.lap_start, laps.get(lap)]);
+            if (pts.length >= 3) series.push({ ...base(n, i), label: `${drvAcr(n)} ${tyreName(st.compound)}${L(`（第 ${st.lap_start} 圈起）`, ` (from lap ${st.lap_start})`)}`, pts, dots: true, dash: st.compound === 'HARD' ? '2 3' : st.compound === 'MEDIUM' ? '6 3' : dash[i] });
+          });
+        });
+        if (!series.length) box.innerHTML = `<div class="deepEmpty">${L('範圍內沒有足夠的乾淨圈', 'Not enough clean laps in this range')}</div>`;
+        else {
+          const v = series.flatMap((s) => s.pts.map((p) => p[1])); const amax = Math.max(...series.flatMap((s) => s.pts.map((p) => p[0])));
+          const lo = Math.floor(Math.min(...v) - 0.3), hi = Math.ceil(Math.max(...v) + 0.3);
+          deepChart(box, { title: L('輪胎衰退', 'Tyre degradation'), series, xMin: 0, xMax: amax, yMin: lo, yMax: hi, invertY: true, yTicks: niceTicks(lo, hi, hi - lo > 8 ? 2 : 1), yFmt: lapTick, xTicks: niceTicks(0, amax, 5), height: 340, snap: 1, tipTitle: (x) => L(`胎齡 ${x} 圈`, `Tyre age ${x} laps`), tipVal: fmtLap });
+          $('#benchLeg').innerHTML = legendHtml(series);
+          // 線性回歸斜率＝每多跑一圈慢多少秒
+          insight = L('每段輪胎的衰退率（每多跑一圈慢多少）：', 'Degradation per stint (time lost per extra lap): ') + series.map((s) => { const k = s.pts.length; const mx = s.pts.reduce((t, p) => t + p[0], 0) / k, my = s.pts.reduce((t, p) => t + p[1], 0) / k; const sl = s.pts.reduce((t, p) => t + (p[0] - mx) * (p[1] - my), 0) / (s.pts.reduce((t, p) => t + (p[0] - mx) ** 2, 0) || 1); return `${escapeHtml(s.label)} <b>${sl >= 0 ? '+' : ''}${sl.toFixed(3)}</b>${L(' 秒', 's')}`; }).join(L('；', '; ')) + L('。數字為負通常代表燃油變輕抵過了輪胎衰退。', '. A negative figure usually means the car getting lighter on fuel outweighed tyre wear.');
+        }
+      } else if (metric === 'trap') {
+        const keys = [['st_speed', ['終點直線（尾速）', 'Finish line']], ['i1_speed', ['第一測速點', 'Intermediate 1']], ['i2_speed', ['第二測速點', 'Intermediate 2']]];
+        box.innerHTML = keys.map(([k, lb]) => {
+          const vals = sel.map((n) => ({ n, v: Math.max(0, ...(live.laps[n] || []).filter((l) => l.lap_number >= a && l.lap_number <= b).map((l) => l[k] || 0)) })).sort((x, y) => y.v - x.v);
+          const all = Object.keys(live.drivers).map((n) => Math.max(0, ...(live.laps[n] || []).map((l) => l[k] || 0))).filter(Boolean);
+          const lo = all.length ? Math.min(...all) - 10 : 0, hi = all.length ? Math.max(...all) : 1;
+          return `<h4 style="font-family:var(--display);margin:10px 0 4px">${L(lb[0], lb[1])}</h4>` + vals.map((x) => `<div class="hbar"><span class="drvName"><i style="background:${drvColor(x.n)}"></i>${escapeHtml(drvAcr(x.n))}</span><div class="track"><i style="width:${x.v ? Math.max(3, (x.v - lo) / (hi - lo || 1) * 100) : 0}%;background:${drvColor(x.n)}"></i></div><b>${x.v || '—'}</b></div>`).join('');
+        }).join('');
+        insight = L('單位 km/h。長條從全場最低速度開始算，方便看出差距；數字是範圍內每位車手的最高速度。', 'In km/h. Bars start from the slowest car’s figure to make gaps easier to see; numbers are each driver’s top speed in the range.');
+      }
+      $('#benchInsight').innerHTML = insight; $('#benchInsight').hidden = !insight;
+      // 比較表
+      const rows = sel.map((n) => {
+        const laps = (live.laps[n] || []).filter((l) => l.lap_number >= a && l.lap_number <= b);
+        const cl = lapSeries(n, { from: a, upTo: b }).map((p) => p[1]);
+        const avg = cl.length ? cl.reduce((t, v) => t + v, 0) / cl.length : null;
+        const sd = cl.length > 1 ? Math.sqrt(cl.reduce((t, v) => t + (v - avg) ** 2, 0) / (cl.length - 1)) : null;
+        const best = Math.min(...laps.filter((l) => l.lap_duration && !l.is_pit_out_lap).map((l) => l.lap_duration));
+        const pits = (live.pitList || []).filter((p) => p.n === n && p.lap >= a && p.lap <= b);
+        const res = (live.results || {})[n];
+        return { n, res, best: isFinite(best) ? best : null, avg, sd, top: Math.max(0, ...laps.map((l) => l.st_speed || 0)) || null, pits: pits.length, stop: pits.reduce((t, p) => t + (p.stop || 0), 0), tyres: [...new Set((live.stints[n] || []).filter((st) => (st.lap_end ?? 999) >= a && st.lap_start <= b).map((st) => st.compound))] };
+      });
+      const bestOf = (k, low = true) => { const v = rows.map((r) => r[k]).filter((x) => x); return v.length ? (low ? Math.min(...v) : Math.max(...v)) : null; };
+      const bb = { best: bestOf('best'), avg: bestOf('avg'), sd: bestOf('sd'), top: bestOf('top', false) };
+      $('#benchTable').innerHTML = rows.length ? `<thead><tr><th>${L('車手', 'Driver')}</th><th class="num">${L('最終名次', 'Result')}</th><th class="num">${L('最快圈', 'Best lap')}</th><th class="num">${L('平均圈速', 'Average')}</th><th class="num">${L('穩定度', 'Consistency')}</th><th class="num">${L('最高尾速', 'Top speed')}</th><th class="num">${L('進站', 'Stops')}</th><th class="num">${L('停車合計', 'Stationary')}</th><th>${L('使用輪胎', 'Tyres')}</th></tr></thead><tbody>${rows.map((r) => `<tr><td style="font-family:var(--display);font-weight:800"><i class="tb" style="background:${drvColor(r.n)}"></i>${escapeHtml(drvAcr(r.n))} <span class="muted" style="font-family:var(--sans);font-weight:500">${escapeHtml(live.drivers[r.n].team_name || '')}</span></td>
+        <td class="num">${r.res ? (r.res.dnf ? 'DNF' : r.res.dns ? 'DNS' : r.res.dsq ? 'DSQ' : 'P' + r.res.position) : '—'}</td>
+        <td class="num ${r.best && r.best === bb.best ? 'best' : ''}">${fmtLap(r.best)}</td>
+        <td class="num ${r.avg && r.avg === bb.avg ? 'best' : ''}">${fmtLap(r.avg)}</td>
+        <td class="num ${r.sd && r.sd === bb.sd ? 'best' : ''}">${r.sd ? '±' + r.sd.toFixed(3) : '—'}</td>
+        <td class="num ${r.top && r.top === bb.top ? 'best' : ''}">${r.top ? r.top + ' km/h' : '—'}</td>
+        <td class="num">${r.pits}</td><td class="num">${r.stop ? secTxt(r.stop) : '—'}</td><td>${r.tyres.map(tyreBadge).join(' ')}</td></tr>`).join('')}</tbody>` : '';
+    }
+    $('#benchChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-n]'); if (!btn) return;
+      const n = Number(btn.dataset.n);
+      if (deep.benchSel.includes(n)) deep.benchSel = deep.benchSel.filter((x) => x !== n);
+      else if (deep.benchSel.length < 6) deep.benchSel.push(n);
+      renderBench();
+    });
+    document.querySelector('.benchQuick').addEventListener('click', (e) => {
+      const q = (e.target.closest('button') || {}).dataset?.q; if (!q || !live.session) return;
+      if (q === 'top3') deep.benchSel = finalOrder().slice(0, 3);
+      if (q === 'clear') deep.benchSel = [];
+      if (q === 'mates' && deep.benchSel.length) { const team = live.drivers[deep.benchSel[0]].team_name; deep.benchSel = finalOrder().filter((n) => live.drivers[n].team_name === team); }
+      renderBench();
+    });
+    $('#benchMetrics').addEventListener('change', (e) => { deep.benchMetric = e.target.value; renderBench(); });
+    ['#benchClean', '#benchFrom', '#benchTo'].forEach((id) => $(id).addEventListener('change', renderBench));
+
     /* ================= 比賽直播模式（接 Mac 上的轉送程式 scripts/liveRelay.mjs） ================= */
     // 轉送程式啟動時會把網址寫進 data/liveEndpoint.json；本機測試可在網址加上 ?relay=http://localhost:8787
     const relay = { on: false, es: null, url: null, cars: {}, session: null, outline: null, xy: null, rc: [], radio: [], base: 0, localBase: 0, speed: 1, shown: {}, raf: 0, watchTimer: null, lastMsg: 0 };
@@ -3524,6 +4053,7 @@
       setLiveMsg('');
       // 直播模式沒有車速資料：遙測面板改顯示說明，速度疊圖隱藏
       renderTel(true); drawCmp();
+      $('#raceStrip').hidden = true; $('#drvCard').hidden = true; $('#deepSection').hidden = true;
       buildRelayMap(relay.outline);
       renderRelay();
       cancelAnimationFrame(relay.raf);
@@ -3722,7 +4252,7 @@
     });
     $('#newsMore').addEventListener('click', () => { newsExpanded = !newsExpanded; renderNews(); });
     let resizeTimer = null;
-    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { renderChart(); drawCmp(); }, 150); });
+    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { renderChart(); drawCmp(); if (live.session && !relay.on) { renderDeep(true); renderBench(); } }, 150); });
 
     // 點選車手卡片時，切換該車隊的賽車照片
     $('#teamGrid').addEventListener('click', (e) => {
@@ -3801,6 +4331,7 @@
       if (live.map) { renderMapLegend(); drawLive(true); }
       if (live.session) telFillSelects();
       renderTel(true); drawCmp();
+      if (live.session && !relay.on) { deep.drvSig = ''; benchInit(); renderDeep(true); if (live.map) drawLive(true); }
     }
     $('#langBtn').addEventListener('click', () => setLang(lang === 'en' ? 'zh' : 'en'));
 
