@@ -181,6 +181,16 @@
     .badge.next { background: var(--accent); color: #fff; }
     .badge.new { background: #e3f6ea; color: #17733f; }
     .badge.champ { background: #ffd54a; color: #4a3500; }
+    .badge.works { background: #e6edff; color: #1f3f99; }
+    .badge.customer { background: #eef0f3; color: #4b5563; }
+    /* 動力單元一覽 */
+    .puGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px; margin-bottom: 18px; }
+    .puCard h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .puCard h3 .muted { display: block; font-family: var(--sans); font-weight: 500; font-size: .85rem; font-style: normal; }
+    .puCard ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .puCard li { display: flex; align-items: center; gap: 6px; font-size: .92rem; }
+    .puCard li .badge { margin-left: auto; white-space: nowrap; flex-shrink: 0; }
+    .puCard li b { min-width: 0; }
     .miniFace { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; vertical-align: middle; margin-right: 8px; background: var(--surface-2); }
 
     /* 認車指南 */
@@ -421,6 +431,8 @@
     .mapLegend i { display: inline-block; width: 18px; height: 5px; border-radius: 3px; vertical-align: middle; margin-right: 5px; }
     .mapLegend i.ring { width: 11px; height: 11px; border-radius: 50%; border: 2px dashed #1e5bb8; background: #fff; }
     .timing tr.out td { color: var(--ink-faint); text-decoration: line-through; }
+    #lastRaceCard .outTag { font-size: .68rem; font-weight: 800; background: var(--ink-faint); color: #fff; border-radius: 4px; padding: 0 5px; margin-left: 4px; display: inline-block; vertical-align: middle; }
+    #lastRaceCard tr.noPts td { color: var(--ink-soft); }
     .timing .outTag { font-size: .68rem; font-weight: 800; background: var(--ink-faint); color: #fff; border-radius: 4px; padding: 0 5px; margin-left: 4px; text-decoration: none; display: inline-block; }
     .timing .finTag { margin-left: 4px; }
     .battleTag { margin-left: 4px; font-size: .68rem; font-weight: 800; background: var(--accent); color: #fff; border-radius: 4px; padding: 0 5px; font-family: var(--sans); }
@@ -617,6 +629,8 @@
     :root[data-theme="dark"] .callout { border-color: #6b5420; }
     :root[data-theme="dark"] .badge.sprint { background: rgba(255,177,60,.18); color: #ffc36b; }
     :root[data-theme="dark"] .badge.new { background: rgba(69,196,126,.18); color: #6fdc9d; }
+    :root[data-theme="dark"] .badge.works { background: rgba(90,140,255,.2); color: #9dbbff; }
+    :root[data-theme="dark"] .badge.customer { background: rgba(255,255,255,.1); color: #c4c9d4; }
     :root[data-theme="dark"] .carPhoto figcaption { background: rgba(0,0,0,.72); color: #fff; }
     :root[data-theme="dark"] .helmet { border-color: var(--surface); }
     :root[data-theme="dark"] .tCam.black { --c: #0a0a0f; filter: drop-shadow(0 0 1px rgba(255,255,255,.75)); }
@@ -682,12 +696,12 @@
         <div class="card" id="lastRaceCard"></div>
         <div class="miniStack">
           <div class="card">
-            <h3><span class="zhOnly">車手積分前五名</span><span class="enOnly">Drivers’ Top 5</span></h3>
+            <h3><span class="zhOnly">車手積分前 10 名</span><span class="enOnly">Drivers’ Top 10</span></h3>
             <div class="miniStandings" id="miniDriverStandings"></div>
             <a class="more" href="#standings"><span class="zhOnly">看完整車手積分榜 →</span><span class="enOnly">Full drivers’ standings →</span></a>
           </div>
           <div class="card">
-            <h3><span class="zhOnly">車隊積分前五名</span><span class="enOnly">Constructors’ Top 5</span></h3>
+            <h3><span class="zhOnly">車隊積分前 8 名</span><span class="enOnly">Constructors’ Top 8</span></h3>
             <div class="miniStandings" id="miniTeamStandings"></div>
             <a class="more" href="#standings-teams"><span class="zhOnly">看完整車隊積分榜 →</span><span class="enOnly">Full constructors’ standings →</span></a>
           </div>
@@ -745,6 +759,10 @@
     <section class="page" id="page-teams">
       <h1><span class="zhOnly">2026 車隊與車手</span><span class="enOnly">2026 Teams &amp; Drivers</span></h1>
       <p class="lead"><span class="zhOnly">2026 年共有 11 支車隊、22 位正式車手。新加入的 Cadillac（Cadillac）與由 Sauber 轉型的 Audi（Audi）讓這季格外新鮮。每張卡片上方的色條就是車隊代表色，看比賽時可以靠顏色快速認車。</span><span class="enOnly">11 teams and 22 race drivers in 2026, including newcomer Cadillac and Audi, the former Sauber. The colour bar on each card is the team colour, a quick way to spot cars on TV.</span></p>
+      <h2 style="margin-top:8px"><span class="zhOnly">動力單元一覽</span><span class="enOnly">Power Units</span></h2>
+      <p class="lead"><span class="zhOnly">2026 年共有 5 家動力單元供應商。自己做引擎、或與車廠原廠合作的稱為<b>廠隊</b>；向其他車廠購買引擎的稱為<b>客戶車隊</b>。同一款引擎的客戶車隊，拿到的規格與廠隊相同。</span><span class="enOnly">Five power unit manufacturers supply the 2026 grid. Teams that build their own engine or have a factory partnership are <b>works teams</b>; teams that buy engines from another manufacturer are <b>customer teams</b>, and they receive the same specification as the works team.</span></p>
+      <div class="puGrid" id="puGrid"></div>
+      <h2><span class="zhOnly">車隊介紹</span><span class="enOnly">Teams</span></h2>
       <p class="muted" id="lineupNote"></p>
       <div class="grid teamsGrid" id="teamGrid"></div>
     </section>
@@ -1123,7 +1141,7 @@
     const teams = [
       {
         key: 'mercedes', short: 'Mercedes', zh: 'Mercedes', en: 'Mercedes-AMG Petronas', color: '#00d2be',
-        base: '英國 布雷克利', principal: 'Toto Wolff', engine: 'Mercedes',
+        base: '英國 布雷克利', principal: 'Toto Wolff', engine: 'Mercedes', puType: 'works',
         desc: '2014～2021 年連霸八屆車隊冠軍的王者。2026 新規則下再度稱霸，Antonelli 以 20 歲之齡奪下車手冠軍，車隊也拿下隊史第九座車隊冠軍。',
         baseEn: 'Brackley, UK', descEn: 'Won eight straight constructors’ titles from 2014 to 2021. Back on top under the 2026 rules: Antonelli became champion at 20, and the team took its ninth constructors’ title.',
         drivers: [
@@ -1133,7 +1151,7 @@
       },
       {
         key: 'ferrari', short: 'Ferrari', zh: 'Ferrari', en: 'Scuderia Ferrari HP', color: '#e8002d',
-        base: '義大利 馬拉內羅', principal: 'Frédéric Vasseur', engine: 'Ferrari',
+        base: '義大利 馬拉內羅', principal: 'Frédéric Vasseur', engine: 'Ferrari', puType: 'works',
         desc: 'F1 歷史最悠久、最多冠軍的車隊，車迷被稱為「Tifosi」。七冠王 Hamilton 與 Leclerc 組成豪華陣容。',
         baseEn: 'Maranello, Italy', descEn: 'The oldest and most successful team in F1, with fans known as the Tifosi. Seven-time champion Hamilton and Leclerc make a star line-up.',
         drivers: [
@@ -1143,7 +1161,7 @@
       },
       {
         key: 'redBull', short: 'Red Bull', zh: 'Red Bull', en: 'Oracle Red Bull Racing', color: '#3671c6',
-        base: '英國 米爾頓凱恩斯', principal: 'Laurent Mekies', engine: 'Red Bull Ford',
+        base: '英國 米爾頓凱恩斯', principal: 'Laurent Mekies', engine: 'Red Bull Ford', puType: 'works', puNote: 'Red Bull 自家引擎部門與 Ford 合作開發', puNoteEn: 'Built in-house by Red Bull Powertrains with Ford',
         desc: '四屆世界冠軍 Verstappen 的車隊。母公司是奧地利的 Red Bull 飲料集團，因此以奧地利國籍參賽、頒獎時演奏奧地利國歌，但工廠與研發基地都在英國 Milton Keynes。2026 年起首度使用自家與 Ford 合作開發的引擎，同樣在 Milton Keynes 打造。',
         baseEn: 'Milton Keynes, UK', descEn: 'Four-time champion Verstappen’s team. Its parent is Austrian drinks company Red Bull, so it races under an Austrian licence and the Austrian anthem plays when it wins, but its factory is in Milton Keynes, UK. From 2026 it uses its own engine, developed with Ford and also built in Milton Keynes.',
         drivers: [
@@ -1153,7 +1171,7 @@
       },
       {
         key: 'mclaren', short: 'McLaren', zh: 'McLaren', en: 'McLaren F1 Team', color: '#ff8000',
-        base: '英國 沃金', principal: 'Andrea Stella', engine: 'Mercedes',
+        base: '英國 沃金', principal: 'Andrea Stella', engine: 'Mercedes', puType: 'customer',
         desc: '2024、2025 年連續兩屆車隊冠軍。Norris 以 2025 年世界冠軍身分配戴 1 號車。',
         baseEn: 'Woking, UK', descEn: 'Constructors’ champions in 2024 and 2025. Norris carries the No. 1 as 2025 world champion.',
         drivers: [
@@ -1163,7 +1181,7 @@
       },
       {
         key: 'racingBulls', short: 'Racing Bulls', zh: 'Racing Bulls', en: 'Visa Cash App Racing Bulls', color: '#6692ff',
-        base: '義大利 法恩札', principal: 'Alan Permane', engine: 'Red Bull Ford',
+        base: '義大利 法恩札', principal: 'Alan Permane', engine: 'Red Bull Ford', puType: 'customer', puNote: '與 Red Bull 同集團的姊妹車隊，使用同一款引擎', puNoteEn: 'Red Bull’s sister team, using the same engine',
         desc: 'Red Bull 的青年培訓車隊，許多明星車手都從這裡起步。2027 年確定續用 Lawson 與 Lindblad。',
         baseEn: 'Faenza, Italy', descEn: 'Red Bull’s junior team, where many stars began their careers. Lawson and Lindblad are confirmed for 2027.',
         drivers: [
@@ -1173,7 +1191,7 @@
       },
       {
         key: 'alpine', short: 'Alpine', zh: 'Alpine', en: 'BWT Alpine F1 Team', color: '#ff87bc',
-        base: '英國 恩斯通', principal: 'Flavio Briatore（執行顧問）', engine: 'Mercedes',
+        base: '英國 恩斯通', principal: 'Flavio Briatore（執行顧問）', engine: 'Mercedes', puType: 'customer', puNote: '2025 年 Renault 停產 F1 引擎後改用 Mercedes', puNoteEn: 'Switched to Mercedes after Renault stopped building F1 engines in 2025',
         desc: 'Renault 旗下車隊，2026 年起改用 Mercedes 引擎。',
         baseEn: 'Enstone, UK', principalEn: 'Flavio Briatore (executive adviser)', descEn: 'Renault-owned team that switched to Mercedes engines from 2026.',
         drivers: [
@@ -1183,7 +1201,7 @@
       },
       {
         key: 'haas', short: 'Haas', zh: 'Haas', en: 'MoneyGram Haas F1 Team', color: '#b6babd',
-        base: '美國 坎納波利斯', principal: '小松禮雄 Ayao Komatsu', engine: 'Ferrari',
+        base: '美國 坎納波利斯', principal: '小松禮雄 Ayao Komatsu', engine: 'Ferrari', puType: 'customer',
         desc: '唯一的美國籍老牌車隊（2016 年加入），與 Ferrari 技術合作緊密。Ocon 墨西哥站後離隊，2027 年起已與 F2 積分領先者 Câmara 簽下多年合約。',
         baseEn: 'Kannapolis, USA', principalEn: 'Ayao Komatsu', descEn: 'The established American team (joined 2016), with close technical ties to Ferrari. Ocon left after Mexico, and the team has signed F2 points leader Câmara on a multi-year deal from 2027.',
         drivers: [
@@ -1193,7 +1211,7 @@
       },
       {
         key: 'audi', short: 'Audi', zh: 'Audi', en: 'Audi F1 Team', color: '#bb0a30',
-        base: '瑞士 欣維爾', principal: 'Mattia Binotto', engine: 'Audi',
+        base: '瑞士 欣維爾', principal: 'Mattia Binotto', engine: 'Audi', puType: 'works', puNote: '自製引擎，Audi 唯一的供應對象', puNoteEn: 'Builds its own engine and supplies no other team',
         desc: '收購 Sauber 後於 2026 年以廠隊身分登場，自製引擎。聖保羅站排位第二排起跑，是本季最佳排位。',
         baseEn: 'Hinwil, Switzerland', descEn: 'Debuted in 2026 as a works team with its own engine after buying Sauber. Its best qualifying of the year was a second-row start in São Paulo.',
         drivers: [
@@ -1203,7 +1221,7 @@
       },
       {
         key: 'williams', short: 'Williams', zh: 'Williams', en: 'Atlassian Williams Racing', color: '#1868db',
-        base: '英國 格羅夫', principal: 'James Vowles', engine: 'Mercedes',
+        base: '英國 格羅夫', principal: 'James Vowles', engine: 'Mercedes', puType: 'customer',
         desc: '擁有 9 座車隊冠軍的傳統名門，正在重建中。',
         baseEn: 'Grove, UK', descEn: 'A historic team with nine constructors’ titles, now rebuilding.',
         drivers: [
@@ -1213,7 +1231,7 @@
       },
       {
         key: 'astonMartin', short: 'Aston Martin', zh: 'Aston Martin', en: 'Aston Martin Aramco', color: '#229971',
-        base: '英國 銀石', principal: 'Adrian Newey', engine: 'Honda',
+        base: '英國 銀石', principal: 'Adrian Newey', engine: 'Honda', puType: 'works', puNote: 'Honda 獨家原廠合作夥伴', puNoteEn: 'Honda’s exclusive works partner',
         desc: '傳奇設計師 Newey 操刀、Honda 獨家供應引擎，但新規則首年表現不如預期。',
         baseEn: 'Silverstone, UK', descEn: 'Legendary designer Newey in charge and exclusive Honda engines, but a disappointing first year under the new rules.',
         drivers: [
@@ -1223,7 +1241,7 @@
       },
       {
         key: 'cadillac', short: 'Cadillac', zh: 'Cadillac', en: 'Cadillac F1 Team', color: '#c9a227',
-        base: '美國 印第安納波利斯／英國 銀石', principal: 'Marcin Budkowski', engine: 'Ferrari',
+        base: '美國 印第安納波利斯／英國 銀石', principal: 'Marcin Budkowski', engine: 'Ferrari', puType: 'customer',
         desc: '2026 年全新加入的美國車隊，由兩位經驗豐富的老將坐鎮。',
         baseEn: 'Indianapolis, USA / Silverstone, UK', descEn: 'A brand-new American team for 2026, led on track by two experienced veterans.',
         drivers: [
@@ -1311,8 +1329,11 @@
       lastResults: [
         ['verstappen', 'redBull'], ['piastri', 'mclaren'], ['antonelli', 'mercedes'], ['russell', 'mercedes'],
         ['norris', 'mclaren'], ['hamilton', 'ferrari'], ['leclerc', 'ferrari'], ['hadjar', 'redBull'],
-        ['gasly', 'alpine'], ['bearman', 'haas']
-      ].map(([family, teamKey], i) => ({ family, teamKey, pos: i + 1, points: racePointsTable[i] })),
+        ['gasly', 'alpine'], ['bearman', 'haas'], ['colapinto', 'alpine'], ['hulkenberg', 'audi'],
+        ['lawson', 'racingBulls'], ['sainz', 'williams'], ['camara', 'haas'], ['alonso', 'astonMartin'],
+        ['albon', 'williams'], ['stroll', 'astonMartin'], ['perez', 'cadillac'],
+        ['bortoleto', 'audi', 'Retired'], ['bottas', 'cadillac', 'Retired'], ['lindblad', 'racingBulls', 'Retired']
+      ].map(([family, teamKey, status], i) => ({ family, teamKey, pos: i + 1, points: racePointsTable[i] || 0, status: status || 'Finished' })),
       winners: { 19: { family: 'verstappen', teamKey: 'redBull' }, 20: { family: 'norris', teamKey: 'mclaren' }, 21: { family: 'verstappen', teamKey: 'redBull' }, 22: { family: 'antonelli', teamKey: 'mercedes' }, 23: { family: 'verstappen', teamKey: 'redBull' } },
       schedule: null,
       lineup: null,
@@ -2161,9 +2182,11 @@
 
     function renderLastRace() {
       const race = fallbackSchedule.find((r) => r.round === state.lastRound);
-      const rows = state.lastResults.slice(0, 10).map((r) => `
-        <tr><td class="pos">${r.pos}</td><td>${teamDot(r.teamKey)}${faceImg(r.family, 'miniFace')}${driverLabel(r.family, r.en)}</td>
-        <td class="hideSm">${escapeHtml(teamName(r.teamKey))}</td><td class="num">+${r.points}</td></tr>`).join('');
+      // 列出全部名次：沒拿分的顯示「—」，中途退賽標示 DNF（API 的狀態：Finished、+1 Lap 等為完賽）
+      const isDnf = (st) => st && !/^(Finished|Lapped|\+\d+ Laps?)$/.test(st);
+      const rows = state.lastResults.map((r) => `
+        <tr class="${r.points ? '' : 'noPts'}"><td class="pos">${r.pos}</td><td>${teamDot(r.teamKey)}${faceImg(r.family, 'miniFace')}${driverLabel(r.family, r.en)}${isDnf(r.status) ? ' <span class="outTag" title="' + escapeHtml(r.status) + '">DNF</span>' : ''}</td>
+        <td class="hideSm">${escapeHtml(teamName(r.teamKey))}</td><td class="num">${r.points ? '+' + r.points : '<span class="muted">—</span>'}</td></tr>`).join('');
       $('#lastRaceCard').innerHTML = `
         <h3>${L(`最新戰報：第 ${state.lastRound} 站`, `Latest result: round ${state.lastRound}`)} ${race ? race.flag + ' ' + escapeHtml(raceName(race)) : escapeHtml(state.lastRaceName)}</h3>
         <div class="tableWrap"><table><thead><tr><th>${L('名次', 'Pos')}</th><th>${L('車手', 'Driver')}</th><th class="hideSm">${L('車隊', 'Team')}</th><th class="num">${L('得分', 'Pts')}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -2179,13 +2202,15 @@
       return ahead === mine ? L('同分', 'Level') : '−' + (ahead - mine);
     }
 
-    // 首頁積分前五名：車手、車隊各一張卡同時顯示；落後榜首與落後前一名並列，差距大時也看得出相鄰名次的纏鬥
+    // 首頁積分前幾名：車手、車隊各一張卡同時顯示；落後榜首與落後前一名並列，差距大時也看得出相鄰名次的纏鬥
+    // 首頁右欄列出的名次數，讓右欄高度和左邊的完整賽果差不多
+    const miniCount = { drivers: 10, teams: 8 };
     function renderMiniStandings() {
       const ds = state.driverStandings;
       const champ = ds[1] && (ds[0].points - ds[1].points) > remainingPoints(false);
       {
         $('#miniDriverStandings').innerHTML = `${champ ? `<div class="champLine">🏆 ${driverLabel(ds[0].family, ds[0].en)}${L(` 已鎖定 ${season} 車手冠軍`, ` clinched the ${season} Drivers’ title`)}</div>` : ''}
-          <table><thead><tr>${standingsHead('drivers', false)}</tr></thead><tbody>${ds.slice(0, 5).map((d, i) => `
+          <table><thead><tr>${standingsHead('drivers', false)}</tr></thead><tbody>${ds.slice(0, miniCount.drivers).map((d, i) => `
           <tr><td class="pos">${i + 1}</td><td>${teamDot(d.teamKey)}${faceImg(d.family, 'miniFace')}${driverLabel(d.family, d.en)}</td>
           <td class="num"><b>${d.points}</b></td><td class="num gapCell">${i ? pointGap(ds[0].points, d.points) : L('領先', 'Leader')}</td><td class="num gapCell">${i ? pointGap(ds[i - 1].points, d.points) : '—'}</td></tr>`).join('')}</tbody></table>`;
       }
@@ -2193,7 +2218,7 @@
         const cs = state.constructorStandings;
         // 領先差距超過剩餘場次可拿的最高積分（兩車一、二名），即數學上確定車隊冠軍
         const teamChamp = cs[1] && (cs[0].points - cs[1].points) > remainingPoints(true);
-        $('#miniTeamStandings').innerHTML = `${teamChamp ? `<div class="champLine">🏆 ${escapeHtml(teamName(cs[0].teamKey, cs[0].teamFallback))}${L(` 已鎖定 ${season} 車隊冠軍`, ` clinched the ${season} Constructors’ title`)}</div>` : ''}<table><thead><tr>${standingsHead('teams', false)}</tr></thead><tbody>${cs.slice(0, 5).map((c, i) => `
+        $('#miniTeamStandings').innerHTML = `${teamChamp ? `<div class="champLine">🏆 ${escapeHtml(teamName(cs[0].teamKey, cs[0].teamFallback))}${L(` 已鎖定 ${season} 車隊冠軍`, ` clinched the ${season} Constructors’ title`)}</div>` : ''}<table><thead><tr>${standingsHead('teams', false)}</tr></thead><tbody>${cs.slice(0, miniCount.teams).map((c, i) => `
           <tr><td class="pos">${i + 1}</td><td>${teamDot(c.teamKey)}${escapeHtml(teamName(c.teamKey, c.teamFallback))}</td>
           <td class="num"><b>${c.points}</b></td><td class="num gapCell">${i ? pointGap(cs[0].points, c.points) : L('領先', 'Leader')}</td><td class="num gapCell">${i ? pointGap(cs[i - 1].points, c.points) : '—'}</td></tr>`).join('')}</tbody></table>`;
       }
@@ -2244,7 +2269,23 @@
       $('#featureList').innerHTML = featureItems.map((n) => newsCard(n, ' feature')).join('');
     }
 
+    // 動力單元標籤：廠隊（自家或原廠合作引擎）／客戶車隊（向其他車廠購買）
+    const puBadge = (t) => t.puType === 'works'
+      ? `<span class="badge works" title="${L('自家或原廠合作的動力單元', 'Own or factory-partnered power unit')}">${L('廠隊', 'Works')}</span>`
+      : `<span class="badge customer" title="${L('向其他車廠購買動力單元', 'Buys its power unit from another manufacturer')}">${L('客戶車隊', 'Customer')}</span>`;
+    // 動力單元一覽：依引擎分組，先列廠隊再列客戶車隊
+    function renderPowerUnits() {
+      const groups = {};
+      teams.forEach((t) => (groups[t.engine] = groups[t.engine] || []).push(t));
+      const order = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length);
+      $('#puGrid').innerHTML = order.map((eng) => {
+        const list = groups[eng].sort((a, b) => (a.puType === 'works' ? 0 : 1) - (b.puType === 'works' ? 0 : 1));
+        return `<div class="card puCard"><h3>${escapeHtml(eng)} <span class="muted">${L(`供應 ${list.length} 隊`, `${list.length} ${list.length === 1 ? 'team' : 'teams'}`)}</span></h3>
+          <ul>${list.map((t) => `<li>${teamDot(t.key)}<b>${escapeHtml(t.short)}</b>${puBadge(t)}</li>`).join('')}</ul></div>`;
+      }).join('');
+    }
     function renderTeams() {
+      renderPowerUnits();
       const pointsOf = (key) => (state.constructorStandings.find((c) => c.teamKey === key) || {}).points ?? 0;
       const posOf = (key) => state.constructorStandings.findIndex((c) => c.teamKey === key) + 1;
       const sorted = [...teams].sort((a, b) => (posOf(a.key) || 99) - (posOf(b.key) || 99));
@@ -2288,7 +2329,7 @@
             <div class="principal"><span>${L('領隊 Team Principal', 'Team Principal')}</span><b>${escapeHtml(L(t.principal, t.principalEn || t.principal))}</b></div>
             <div class="drivers">${drivers}</div>
             <p class="teamDesc">${escapeHtml(L(t.desc, t.descEn))}</p>
-            <dl class="meta"><dt>${L('基地', 'Base')}</dt><dd>${escapeHtml(L(t.base, t.baseEn))}</dd><dt>${L('引擎', 'Engine')}</dt><dd>${escapeHtml(t.engine)}</dd></dl>
+            <dl class="meta"><dt>${L('基地', 'Base')}</dt><dd>${escapeHtml(L(t.base, t.baseEn))}</dd><dt>${L('動力單元', 'Power unit')}</dt><dd>${escapeHtml(t.engine)} ${puBadge(t)}${t.puNote ? `<span class="muted">${L('・', ' · ')}${escapeHtml(L(t.puNote, t.puNoteEn))}</span>` : ''}</dd></dl>
           </div>
         </article>`;
       }).join('');
