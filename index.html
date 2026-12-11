@@ -502,7 +502,58 @@
     .timing th .secKey { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
     .liveGrid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
     @media (max-width: 1640px) { .timing .hideMd { display: none; } }
-    @media (max-width: 1000px) { .liveGrid { grid-template-columns: 1fr; } #liveMap { max-height: 60vh; } .liveGrid .mapCard { order: -1; } }
+    @media (max-width: 1000px) { .liveGrid { grid-template-columns: 1fr; } #liveMap { max-height: 60vh; } .liveGrid .liveSide { order: -1; } }
+
+    /* 車手遙測面板與最快圈速度疊圖 */
+    .liveSide { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .telCard [hidden], .cmpCard[hidden], .cmpCard [hidden] { display: none !important; }
+    #timingTable tbody tr[data-n] { cursor: pointer; }
+    #timingTable tbody tr[data-n]:hover td { background: var(--surface-2); }
+    .timing tr.telSel td, #timingTable tbody tr.telSel:hover td { background: color-mix(in srgb, var(--sec2) 14%, transparent); }
+    .timing tr.telSel td.pos { box-shadow: inset 4px 0 0 var(--sec2); }
+    .telHead { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; margin-bottom: 4px; }
+    .telHead h3 { margin: 0; }
+    .telCard select, .cmpBar select { font: inherit; font-size: .92rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 6px 10px; cursor: pointer; max-width: 100%; min-width: 0; }
+    .telHint { margin: 0 0 10px; }
+    .telDash { --team: #888; background: var(--timerBg); color: #fff; border-radius: 12px; padding: 14px 16px 16px; border-top: 4px solid var(--team); }
+    .telWho { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-family: var(--display); font-weight: 800; font-size: 1rem; margin-bottom: 8px; }
+    .telWho .nm { color: rgba(255,255,255,.65); font-weight: 600; }
+    .telWho em { margin-left: auto; font-style: normal; font-family: var(--sans); font-size: .78rem; color: #ffd23f; font-weight: 700; }
+    .telMain { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .6fr) minmax(0, 1.1fr); gap: 12px; align-items: end; }
+    .telMain b { display: block; font-family: var(--display); font-style: italic; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .telMain span { display: block; font-size: .72rem; color: rgba(255,255,255,.6); font-weight: 700; letter-spacing: .05em; margin-top: 4px; }
+    .telMain span span { display: inline; margin: 0; }
+    .telSpeed b { font-size: clamp(2.6rem, 5vw, 3.5rem); }
+    .telGear b { font-size: 2.3rem; color: #ffd23f; }
+    .telRpm b { font-size: 1.35rem; }
+    .telRpmBar { height: 7px; border-radius: 4px; overflow: hidden; margin-top: 6px; background: linear-gradient(90deg, #3ddc84 0%, #ffd23f 72%, #ff3b5c 100%); display: flex; justify-content: flex-end; }
+    .telRpmBar i { display: block; height: 100%; width: 100%; background: #2b2b36; transition: width .1s linear; }
+    .telSpark { display: block; width: 100%; height: 38px; margin: 12px 0 6px; background: rgba(255,255,255,.04); border-radius: 6px; }
+    .telSpark path { fill: none; stroke: #4a9dff; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+    .telBars { display: grid; gap: 8px; }
+    .telBar { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) 3.6em; align-items: center; gap: 10px; font-size: .82rem; }
+    .telBar > span { color: rgba(255,255,255,.75); font-weight: 700; }
+    .telBar .track { height: 12px; background: rgba(255,255,255,.12); border-radius: 6px; overflow: hidden; }
+    .telBar .track i { display: block; height: 100%; width: 0; border-radius: 6px; transition: width .1s linear; }
+    .telBar.thr .track i { background: #3ddc84; }
+    .telBar.brk .track i { background: #ff3b5c; }
+    .telBar b { text-align: right; font-family: var(--display); font-variant-numeric: tabular-nums; }
+    .telDash.noData .telMain, .telDash.noData .telBars { opacity: .35; }
+    .telMsg { margin-top: 10px; background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); border-radius: 10px; padding: 10px 14px; font-size: .9rem; color: var(--ink-soft); }
+    .cmpBar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 10px 0 8px; }
+    .cmpBar select { flex: 1 1 150px; max-width: 280px; }
+    .cmpSummary { font-size: .92rem; color: var(--ink-soft); margin-bottom: 2px; }
+    .cmpSummary b { color: var(--ink); font-family: var(--display); }
+    .cmpEmpty { padding: 34px 12px; text-align: center; color: var(--ink-faint); background: var(--surface-2); border-radius: 10px; font-size: .92rem; }
+    #cmpChart .series path { stroke-width: 2; }
+    #cmpChart .secLine { stroke: var(--ink-faint); stroke-dasharray: 3 4; stroke-width: 1; }
+    #cmpChart .secTxt { fill: var(--ink-faint); font-size: 11px; font-family: var(--display); font-weight: 800; font-style: italic; }
+    @media (max-width: 600px) {
+      .telMain { grid-template-columns: minmax(0, 1fr) auto; }
+      .telRpm { grid-column: 1 / -1; }
+      .telHead select { flex: 1 1 100%; }
+      .cmpBar select { max-width: none; }
+    }
 
     /* 平板 */
     @media (max-width: 1100px) {
@@ -739,7 +790,45 @@
           <div class="gapBar"><div class="toggle sm" id="gapToggle"><button data-gap="int" class="on"><span class="zhOnly">與前車差距</span><span class="enOnly">Interval</span></button><button data-gap="gap"><span class="zhOnly">與領先差距</span><span class="enOnly">Gap to leader</span></button></div><span class="muted"><span class="battleTag" style="margin:0 4px 0 0"><span class="zhOnly">纏鬥</span><span class="enOnly">Battle</span></span><span class="zhOnly">與前車 1 秒內，進入超車模式範圍</span><span class="enOnly">Within 1 s of the car ahead: Overtake Mode range</span></span></div>
           <table class="timing" id="timingTable"></table>
         </div>
-        <div class="card mapCard"><svg id="liveMap" viewBox="0 0 100 100" role="img" aria-label="賽道上的車輛位置" data-en-aria-label="Car positions on track"></svg><div class="mapLegend" id="mapLegend" style="display:none"></div><div class="liveMsg" id="liveMsg">選擇一場比賽開始回放。</div></div>
+        <div class="liveSide">
+          <div class="card mapCard"><svg id="liveMap" viewBox="0 0 100 100" role="img" aria-label="賽道上的車輛位置" data-en-aria-label="Car positions on track"></svg><div class="mapLegend" id="mapLegend" style="display:none"></div><div class="liveMsg" id="liveMsg">選擇一場比賽開始回放。</div></div>
+          <!-- 車手遙測面板：顯示選定車手在目前回放時間點的車速、油門、煞車、檔位、轉速 -->
+          <div class="card telCard" id="telCard">
+            <div class="telHead">
+              <h3><span class="zhOnly">車手遙測</span><span class="enOnly">Driver Telemetry</span></h3>
+              <select id="telDriver" aria-label="選擇車手" data-en-aria-label="Choose a driver" disabled><option value="" data-en="Choose a driver">選擇車手</option></select>
+            </div>
+            <p class="muted telHint" id="telHint"><span class="zhOnly">點計時表上的車手或從選單選擇，數值會跟著回放時間同步更新。OpenF1 的煞車資料只有「踩下／放開」兩種狀態。</span><span class="enOnly">Tap a driver in the timing table or pick one from the menu; the readings follow the replay time. OpenF1 brake data is on/off only.</span></p>
+            <div class="telDash" id="telDash" hidden>
+              <div class="telWho" id="telWho"></div>
+              <div class="telMain">
+                <div class="telSpeed"><b id="telSpeed">—</b><span>km/h</span></div>
+                <div class="telGear"><b id="telGear">—</b><span><span class="zhOnly">檔位</span><span class="enOnly">Gear</span></span></div>
+                <div class="telRpm"><b id="telRpm">—</b><span><span class="zhOnly">轉速 rpm</span><span class="enOnly">rpm</span></span><div class="telRpmBar"><i id="telRpmCover"></i></div></div>
+              </div>
+              <svg class="telSpark" id="telSpark" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div class="telBars">
+                <div class="telBar thr"><span><span class="zhOnly">油門</span><span class="enOnly">Throttle</span></span><div class="track"><i id="telThr"></i></div><b id="telThrV">—</b></div>
+                <div class="telBar brk"><span><span class="zhOnly">煞車</span><span class="enOnly">Brake</span></span><div class="track"><i id="telBrk"></i></div><b id="telBrkV">—</b></div>
+              </div>
+            </div>
+            <div class="telMsg" id="telMsg" hidden></div>
+          </div>
+        </div>
+      </div>
+      <!-- 最快圈速度疊圖：兩位車手最快圈的速度曲線，橫軸為圈內距離 -->
+      <div class="card cmpCard" id="cmpCard" style="margin-top:18px">
+        <h3><span class="zhOnly">最快圈速度疊圖</span><span class="enOnly">Fastest Lap Speed Trace</span></h3>
+        <p class="muted" style="margin:0 0 6px"><span class="zhOnly">選兩位車手，比較兩人本場最快圈在賽道每個位置的車速；下方色帶把一圈切成小段，顏色代表該段比較快的車手。</span><span class="enOnly">Pick two drivers to compare their speed around their fastest lap of the race. The strip below splits the lap into mini-sectors, coloured by whoever was quicker there.</span></p>
+        <div class="cmpBar">
+          <select id="cmpA" aria-label="車手 A" data-en-aria-label="Driver A" disabled><option value="" data-en="Driver A">車手 A</option></select>
+          <span class="muted">vs</span>
+          <select id="cmpB" aria-label="車手 B" data-en-aria-label="Driver B" disabled><option value="" data-en="Driver B">車手 B</option></select>
+        </div>
+        <div class="cmpSummary" id="cmpSummary"></div>
+        <div class="chartLegend" id="cmpLegend"></div>
+        <div class="chartBox" id="cmpChart"></div>
+        <div class="telMsg" id="cmpMsg" hidden></div>
       </div>
       <div class="grid cols2" style="margin-top:18px">
         <div class="card"><h3><span class="zhOnly">車隊無線電</span><span class="enOnly">Team Radio</span></h3><p class="muted" id="radioNote" style="margin:0 0 6px"><span class="zhOnly">隨著比賽時間出現，點 ▶ 播放原始錄音。文字稿為賽後以語音辨識（Whisper）自動轉錄的英文原文，可能有誤。</span><span class="enOnly">Messages appear as the race unfolds; tap ▶ to play the original audio. Transcripts are auto-generated after the race with speech recognition (Whisper) and may contain errors.</span></p><ul class="radioList" id="radioList"><li><span></span><span></span><span class="muted"><span class="zhOnly">尚無無線電</span><span class="enOnly">No radio yet</span></span></li></ul><audio id="radioAudio" preload="none"></audio></div>
@@ -2648,6 +2737,7 @@
         $('#liveSession').innerHTML = `<option>${e.auth ? L('比賽進行中，暫停開放', 'Paused during a live session') : L('無法連上 OpenF1', 'Can’t reach OpenF1')}</option>`;
         setLiveMsg(e.auth ? L('目前有 F1 賽事正在進行，OpenF1 在比賽期間只開放付費帳號（包含過去比賽的回放）。這節賽事結束後就會恢復，請稍後再回來看。', 'An F1 session is running right now, and OpenF1 is limited to paid accounts during sessions (including replays of past races). Access returns when the session ends, so please check back later.') : L('無法連上 OpenF1 公開資料庫，請稍後再試。', 'Can’t reach the OpenF1 database. Please try again later.'));
         live.inited = false;
+        if (e.auth) { tel.msg = telMsgs.auth; renderTel(true); }
       }
     }
 
@@ -2657,6 +2747,7 @@
       clearInterval(live.pollTimer);
       const sess = live.sessions.find((x) => x.session_key === key);
       Object.assign(live, { pits: [], radios: [], pitPath: false, redActive: false, session: sess, drivers: {}, loc: {}, iv: {}, pos: [], laps: {}, stints: {}, rc: [], chunks: new Set(), loading: new Set(), map: null, totalLaps: 0 });
+      telReset(); renderTel(true); drawCmp();
       live.isLive = Date.now() < new Date(sess.date_end).getTime() + 30 * 60000;
       $('#modeBadge').textContent = live.isLive ? 'LIVE' : L('回放', 'Replay');
       $('#modeBadge').classList.toggle('live', live.isLive);
@@ -2679,6 +2770,8 @@
         stints.forEach((st) => { (live.stints[st.driver_number] = live.stints[st.driver_number] || []).push(st); });
         live.pos = pos.map((p) => ({ ...p, ts: Date.parse(p.date) })).sort((a, b) => a.ts - b.ts);
         live.rc = rc.map((r) => ({ ...r, ts: Date.parse(r.date) })).sort((a, b) => a.ts - b.ts);
+        telFillSelects();
+        if (tel.cmp.some((n) => n != null)) updateCmp(); else drawCmp();
         const lap1 = laps.filter((l) => l.lap_number === 1 && l.date_start).map((l) => Date.parse(l.date_start));
         live.t0 = lap1.length ? Math.min(...lap1) - 60000 : Date.parse(sess.date_start);
         const ends = laps.filter((l) => l.date_start && l.lap_duration).map((l) => Date.parse(l.date_start) + l.lap_duration * 1000);
@@ -2699,6 +2792,7 @@
         drawLive(true);
         if (live.isLive) { startLivePolling(); playLive(); }
       } catch (e) {
+        if (e.auth && myReq === live.reqId) { tel.msg = telMsgs.auth; renderTel(true); }
         setLiveMsg(e.auth ? L('正賽進行中的即時資料需要 OpenF1 付費帳號；比賽結束後即可免費回放。', 'Live race data needs a paid OpenF1 account; the free replay is available after the race.') : L('資料載入失敗，請稍後再試。', 'Couldn’t load the data. Please try again later.'));
       }
     }
@@ -2928,6 +3022,8 @@
       }
       const slider = $('#timeSlider');
       if (document.activeElement !== slider) slider.value = Math.round((t - live.t0) / 1000);
+      // 車手遙測跟著回放時間更新
+      telEnsure(t); renderTel(force);
     }
     // 到時間 t 為止：全場與每位車手的最快區段、最快單圈（只算已經跑完的）
     function bestsAt(t) {
@@ -2969,7 +3065,7 @@
         const my = b.mine[r.dr.driver_number] || { lap: Infinity };
         const best = isFinite(my.lap) ? my.lap : null;
         const lastCls = r.prev && r.prev.is_pit_out_lap ? '' : bestCls(r.last, b.all.lap, my.lap);
-        return `<tr class="${r.status === 'dnf' ? 'out' : ''} ${battle ? 'battle' : ''}"><td class="pos">${r.pos}</td>
+        return `<tr class="${r.status === 'dnf' ? 'out' : ''} ${battle ? 'battle' : ''} ${r.dr.driver_number === tel.n ? 'telSel' : ''}" data-n="${r.dr.driver_number}"><td class="pos">${r.pos}</td>
           <td class="drv"><span class="teamDot" style="background:#${r.dr.team_colour || '999'}"></span>${escapeHtml(r.dr.name_acronym)} <span class="muted hideSm hideMd" style="font-weight:500;font-family:var(--sans)">${escapeHtml(r.dr.last_name || '')}</span>${r.pit && r.status === 'run' ? '<span class="pitTag">PIT</span>' : ''}${r.status === 'dnf' ? '<span class="outTag">DNF</span>' : ''}${r.status === 'fin' ? `<span class="finTag" title="${L('已完賽', 'Finished')}">🏁</span>` : ''}${battle ? `<span class="battleTag" title="${L('與前車 1 秒內', 'Within 1 s of the car ahead')}">${L('纏鬥', 'Battle')}</span>` : ''}</td>
           <td class="num">${r.pos === 1 ? L('領先', 'Leader') : fmtGap(gapMode === 'int' ? r.int : r.gap)}</td>
           <td class="num"><span class="${lastCls}">${fmtLap(r.last)}</span></td>
@@ -3060,6 +3156,303 @@
         } catch (e) { if (e.auth) { setLiveMsg(L('正賽進行中的即時資料需要 OpenF1 付費帳號；比賽結束後即可免費回放。', 'Live race data needs a paid OpenF1 account; the free replay is available after the race.')); clearInterval(live.pollTimer); } }
       }, 5000);
     }
+    /* ================= 車手遙測（OpenF1 car_data） ================= */
+    // car_data 約 3.7 Hz、資料量大：只抓使用者選的車手，依回放時間每 3 分鐘一段（與車輛位置相同的分段），抓過的段落留在快取
+    // 欄位：speed（km/h）、throttle（%）、brake（OpenF1 只有 0／100）、n_gear、rpm；2026 年已取消 DRS，所以不顯示 drs
+    const tel = { n: null, rows: {}, chunks: {}, loading: {}, recent: {}, retryTimer: 0, msg: null, lastDraw: 0, rpmMax: {}, fast: {}, fastLoading: {}, cmp: [null, null], cmpMsg: null };
+    const telMsgs = {
+      auth: ['目前有 F1 賽事正在進行，OpenF1 會暫停所有免費存取（連過去比賽的遙測也查不到），這節賽事結束後就會恢復，請稍後再回來看。', 'An F1 session is running right now, so OpenF1 has paused all free access (including telemetry from past races). Access returns when the session ends, so please check back later.'],
+      err: ['遙測資料暫時載入失敗，稍後會自動重試。', 'Couldn’t load telemetry right now. It will retry automatically.'],
+      cmpErr: ['速度資料載入失敗，請稍後重新選擇車手再試一次。', 'Couldn’t load the speed data. Please pick the drivers again later.'],
+      relay: ['直播時無法提供：F1 官方即時資料裡的車速、油門與煞車需要 F1 TV 帳號。比賽結束後，可以在回放中查看每位車手的遙測。', 'Not available during live sessions: speed, throttle and brake in F1’s live timing need an F1 TV account. Telemetry for every driver is available in the replay after the race.'],
+      noLap: ['本場沒有完整的計時圈。', 'has no complete timed lap in this race.'],
+    };
+    const telText = (m) => m ? L(m[0], m[1]) : '';
+    const drName = (dr) => `${dr.first_name || ''} ${dr.last_name || ''}`.trim();
+
+    // 換場次時清掉快取（保留使用者選的車手，換場後若該車手仍有出賽就沿用）
+    function telReset() {
+      clearTimeout(tel.retryTimer);
+      Object.assign(tel, { rows: {}, chunks: {}, loading: {}, recent: {}, retryTimer: 0, msg: null, rpmMax: {}, fast: {}, fastLoading: {}, cmpMsg: null });
+    }
+    // 下拉選單：依最終名次排列
+    function telFillSelects() {
+      const fin = {};
+      live.pos.forEach((p) => { fin[p.driver_number] = p.position; });
+      const list = Object.values(live.drivers).sort((a, b) => (fin[a.driver_number] || 99) - (fin[b.driver_number] || 99) || a.driver_number - b.driver_number);
+      const has = (n) => n != null && !!live.drivers[n];
+      if (!has(tel.n)) tel.n = null;
+      tel.cmp = tel.cmp.map((n) => (has(n) ? n : null));
+      const opts = (ph) => `<option value="">${ph}</option>` + list.map((d) => `<option value="${d.driver_number}">${escapeHtml(d.name_acronym || String(d.driver_number))} · ${escapeHtml(drName(d))}</option>`).join('');
+      [['#telDriver', L('選擇車手', 'Choose a driver'), tel.n], ['#cmpA', L('車手 A', 'Driver A'), tel.cmp[0]], ['#cmpB', L('車手 B', 'Driver B'), tel.cmp[1]]].forEach(([id, ph, v]) => {
+        const el = $(id);
+        el.innerHTML = opts(ph);
+        el.value = v == null ? '' : String(v);
+        el.disabled = !list.length;
+      });
+    }
+    // 確保目前回放時間（與下一段）的遙測已抓到
+    function telEnsure(t) {
+      const n = tel.n;
+      if (n == null || !live.session || relay.on || tel.retryTimer) return;
+      const key = live.session.session_key; const myReq = live.reqId;
+      const done = tel.chunks[n] = tel.chunks[n] || new Set();
+      const busy = tel.loading[n] = tel.loading[n] || new Set();
+      // 一次只抓一段（先抓目前這段，再抓下一段），避免和回放的其他請求一起觸發 OpenF1 的頻率限制
+      if (busy.size) return;
+      const idx = Math.floor((t - live.t0) / chunkMs);
+      [idx, idx + 1].some((i) => {
+        const from = live.t0 + i * chunkMs; const to = from + chunkMs;
+        const tag = n + ':' + i;
+        if (i < 0 || from > live.t1 || done.has(i) || busy.has(i) || Date.now() - (tel.recent[tag] || 0) < 10000) return;
+        busy.add(i); tel.recent[tag] = Date.now();
+        of1(`car_data?session_key=${key}&driver_number=${n}&date>=${isoMs(from)}&date<${isoMs(to)}`)
+          .then((rows) => {
+            if (myReq !== live.reqId) return;
+            addTel(n, rows);
+            // 進行中的比賽：最新一段還在增加，先不標記完成，10 秒後會再抓
+            if (!live.isLive || to < Date.now() - 20000) done.add(i);
+            tel.msg = null;
+            if (tel.n === n) renderTel(true);
+          })
+          .catch((e) => {
+            if (myReq !== live.reqId) return;
+            tel.msg = e.auth ? telMsgs.auth : telMsgs.err;
+            clearTimeout(tel.retryTimer);
+            tel.retryTimer = setTimeout(() => { tel.retryTimer = 0; telEnsure(live.t); }, e.auth ? 60000 : 15000);
+            renderTel(true);
+          })
+          .finally(() => { busy.delete(i); if (myReq === live.reqId) telEnsure(live.t); });
+        return true;
+      });
+    }
+    function addTel(n, rows) {
+      const a = tel.rows[n] || [];
+      let maxRpm = tel.rpmMax[n] || 0;
+      rows.forEach((r) => {
+        if (!r.date) return;
+        a.push([Date.parse(r.date), r.speed || 0, r.throttle || 0, r.brake || 0, r.n_gear || 0, r.rpm || 0]);
+        if (r.rpm > maxRpm) maxRpm = r.rpm;
+      });
+      a.sort((x, y) => x[0] - y[0]);
+      // 去掉重複的時間點（進行中的比賽會重抓最新一段）
+      tel.rows[n] = a.filter((p, i) => !i || p[0] !== a[i - 1][0]);
+      tel.rpmMax[n] = maxRpm;
+    }
+    // 某時間點的數值：車速、油門、轉速在前後兩筆之間線性內插，檔位與煞車取前一筆
+    function telAt(n, t) {
+      const a = tel.rows[n];
+      if (!a || !a.length) return null;
+      const i = lastBefore(a, t, (x) => x[0]);
+      if (i < 0) return null;
+      const p = a[i]; const q = a[i + 1];
+      if (t - p[0] > 3000) return null;
+      const k = q && q[0] > p[0] && q[0] - p[0] < 1500 ? (t - p[0]) / (q[0] - p[0]) : 0;
+      const mix = (j) => p[j] + (q ? (q[j] - p[j]) * k : 0);
+      return { speed: mix(1), thr: mix(2), brake: p[3], gear: p[4], rpm: mix(5) };
+    }
+    function renderTel(force) {
+      if (!force && performance.now() - tel.lastDraw < 100) return;
+      tel.lastDraw = performance.now();
+      const m = relay.on ? telMsgs.relay : tel.msg;
+      $('#telMsg').hidden = !m;
+      $('#telMsg').textContent = telText(m);
+      $('#telHint').hidden = relay.on;
+      $('#telDriver').hidden = relay.on;
+      const n = tel.n; const dr = n != null ? live.drivers[n] : null;
+      const dash = $('#telDash');
+      dash.hidden = relay.on || !dr;
+      if (dash.hidden) return;
+      const t = live.t;
+      const v = telAt(n, t);
+      const loading = !v && tel.loading[n] && tel.loading[n].size > 0;
+      dash.classList.toggle('noData', !v);
+      dash.style.setProperty('--team', '#' + (dr.team_colour || '888'));
+      $('#telWho').innerHTML = `${escapeHtml(dr.name_acronym || String(n))} <span class="nm">${escapeHtml(drName(dr))}</span><em>${loading ? L('載入中…', 'Loading…') : !v && !tel.msg ? L('這個時間點沒有資料', 'No data at this moment') : ''}</em>`;
+      $('#telSpeed').textContent = v ? Math.round(v.speed) : '—';
+      $('#telGear').textContent = v ? (v.gear ? v.gear : 'N') : '—';
+      $('#telRpm').textContent = v ? Math.round(v.rpm).toLocaleString('en-US') : '—';
+      const rpmPct = v ? Math.min(100, v.rpm / Math.max(12000, tel.rpmMax[n] || 0) * 100) : 0;
+      $('#telRpmCover').style.width = (100 - rpmPct) + '%';
+      const thr = v ? Math.max(0, Math.min(100, v.thr)) : 0;
+      $('#telThr').style.width = thr + '%';
+      $('#telThrV').textContent = v ? Math.round(thr) + '%' : '—';
+      const brk = v && v.brake > 0;
+      $('#telBrk').style.width = brk ? '100%' : '0';
+      $('#telBrkV').textContent = v ? (brk ? L('踩下', 'On') : L('放開', 'Off')) : '—';
+      // 最近 20 秒的車速走勢
+      const a = tel.rows[n] || [];
+      const span = 20000;
+      const i0 = lastBefore(a, t - span, (x) => x[0]) + 1; const i1 = lastBefore(a, t, (x) => x[0]);
+      const seg = i1 >= i0 ? a.slice(i0, i1 + 1) : [];
+      $('#telSpark').innerHTML = seg.length > 1 ? `<path d="${seg.map((p, k) => `${k ? 'L' : 'M'}${((p[0] - (t - span)) / span * 200).toFixed(1)} ${(39 - Math.min(360, p[1]) / 360 * 37).toFixed(1)}`).join('')}"/>` : '';
+    }
+    function telSelect(n, fromTable) {
+      tel.n = n;
+      $('#telDriver').value = n == null ? '' : String(n);
+      if (n != null) telEnsure(live.t);
+      renderTel(true);
+      if (live.map) drawLive(true);
+      // 手機版面板在計時表上方，點了表格後把面板捲進畫面
+      if (fromTable && window.innerWidth <= 1000) $('#telCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    $('#telDriver').addEventListener('change', (e) => telSelect(e.target.value === '' ? null : Number(e.target.value), false));
+    $('#timingTable').addEventListener('click', (e) => {
+      if (relay.on || !live.session) return;
+      const tr = e.target.closest('tr[data-n]');
+      if (tr) telSelect(Number(tr.dataset.n), true);
+    });
+
+    // 最快圈：找出車手本場最快的完整計時圈（不含出站圈），只抓那一圈的 car_data，用車速積分換算圈內距離
+    function loadFastLap(n) {
+      if (tel.fast[n]) return Promise.resolve(tel.fast[n]);
+      if (tel.fastLoading[n]) return tel.fastLoading[n];
+      const lap = (live.laps[n] || []).filter((l) => l.ts && l.end && l.lap_duration && !l.is_pit_out_lap).sort((a, b) => a.lap_duration - b.lap_duration)[0];
+      if (!lap) return Promise.resolve(tel.fast[n] = { n, none: true });
+      const key = live.session.session_key; const myReq = live.reqId;
+      const p = of1(`car_data?session_key=${key}&driver_number=${n}&date>=${isoMs(lap.ts - 1000)}&date<${isoMs(lap.end + 1000)}`).then((rows) => {
+        if (myReq !== live.reqId) { const e = new Error('stale'); e.stale = true; throw e; }
+        const s = rows.filter((r) => r.date).map((r) => [Date.parse(r.date), r.speed || 0]).sort((a, b) => a[0] - b[0]);
+        if (s.length < 30) return (tel.fast[n] = { n, none: true });
+        const vAt = (ts) => {
+          const i = lastBefore(s, ts, (x) => x[0]);
+          if (i < 0) return s[0][1];
+          const a = s[i]; const b = s[i + 1];
+          return b && b[0] > a[0] ? a[1] + (b[1] - a[1]) * (ts - a[0]) / (b[0] - a[0]) : a[1];
+        };
+        const times = [lap.ts, ...s.map((x) => x[0]).filter((ts) => ts > lap.ts && ts < lap.end), lap.end];
+        const pts = [];
+        let d = 0;
+        times.forEach((ts, i) => {
+          const v = vAt(ts);
+          if (i) { const q = pts[i - 1]; d += (q.v + v) / 2 / 3.6 * (ts - q.ts) / 1000; }
+          pts.push({ ts, v, d });
+        });
+        return (tel.fast[n] = { n, lap, pts, len: d });
+      }).finally(() => { delete tel.fastLoading[n]; });
+      tel.fastLoading[n] = p;
+      return p;
+    }
+    async function updateCmp() {
+      if (!live.session) return;
+      const sel = tel.cmp.filter((n) => n != null);
+      tel.cmpMsg = null;
+      drawCmp();
+      // 兩位車手依序抓，避免同時發出太多請求
+      try { for (const n of sel) await loadFastLap(n); } catch (e) {
+        if (e.stale) return;
+        tel.cmpMsg = e.auth ? telMsgs.auth : telMsgs.cmpErr;
+      }
+      drawCmp();
+    }
+    function drawCmp() {
+      const card = $('#cmpCard');
+      card.hidden = relay.on;
+      if (relay.on) return;
+      const box = $('#cmpChart');
+      const msgs = [];
+      if (tel.cmpMsg) msgs.push(telText(tel.cmpMsg));
+      tel.cmp.forEach((n) => { const f = n != null && tel.fast[n]; if (f && f.none) msgs.push(`${(live.drivers[n] || {}).name_acronym || n} ${telText(telMsgs.noLap)}`); });
+      $('#cmpMsg').hidden = !msgs.length;
+      $('#cmpMsg').textContent = msgs.join(' ');
+      // 同一位車手選兩次時只畫一條
+      const picked = tel.cmp.filter((n, k) => n != null && tel.cmp.indexOf(n) === k);
+      const series = picked.map((n) => tel.fast[n]).filter((f) => f && !f.none).map((f) => ({ ...f, dr: live.drivers[f.n] || {} }));
+      const loading = !tel.cmpMsg && picked.some((n) => !tel.fast[n]);
+      if (!series.length) {
+        box.innerHTML = `<div class="cmpEmpty">${loading ? L('載入最快圈資料中…', 'Loading fastest-lap data…') : L('選擇兩位車手，比較他們本場最快圈的速度。', 'Pick two drivers to compare the speed on their fastest laps.')}</div>`;
+        $('#cmpLegend').innerHTML = ''; $('#cmpSummary').innerHTML = '';
+        return;
+      }
+      if (!box.offsetWidth) return;
+      // 顏色：車隊代表色；隊友同色時，第二位改用中性色加虛線
+      series.forEach((s) => { s.color = '#' + (s.dr.team_colour || '888'); s.dash = ''; });
+      if (series.length === 2 && series[0].color.toLowerCase() === series[1].color.toLowerCase()) {
+        series[1].color = document.documentElement.dataset.theme === 'dark' ? '#d9dbe3' : '#3a3a48';
+        series[1].dash = '6 4';
+      }
+      // 兩人積分出的距離會有些微誤差，統一換算成平均圈長，方便對齊比較
+      const len = series.reduce((v, s) => v + s.len, 0) / series.length;
+      series.forEach((s) => { s.p = s.pts.map((p) => ({ t: (p.ts - s.lap.ts) / 1000, v: p.v, d: p.d / s.len * len })); });
+      const interp = (s, d, key) => {
+        const i = lastBefore(s.p, d, (x) => x.d);
+        if (i < 0) return s.p[0][key];
+        const a = s.p[i]; const b = s.p[i + 1];
+        return b && b.d > a.d ? a[key] + (b[key] - a[key]) * (d - a.d) / (b.d - a.d) : a[key];
+      };
+      const W = box.offsetWidth; const narrow = W < 600;
+      const H = narrow ? 260 : 320;
+      const m = { l: 40, r: 12, t: 16, b: 46 };
+      const plotB = H - m.b;
+      const allV = series.flatMap((s) => s.p.map((p) => p.v));
+      const yMin = Math.max(0, Math.floor(Math.min(...allV) / 50) * 50); const yMax = Math.ceil(Math.max(...allV) / 50) * 50 || 50;
+      const x = (d) => m.l + d / len * (W - m.l - m.r);
+      const y = (v) => m.t + (1 - (v - yMin) / Math.max(1, yMax - yMin)) * (plotB - m.t);
+      let grid = '', axis = '';
+      for (let v = yMin; v <= yMax; v += 50) { grid += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/>`; axis += `<text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`; }
+      const step = narrow ? 1000 : 500;
+      for (let d = 0; d <= len; d += step) axis += `<text x="${x(d)}" y="${H - 6}" text-anchor="middle">${d ? (d / 1000).toFixed(d % 1000 ? 1 : 0) + ' km' : '0'}</text>`;
+      // 區段分界（以第一位車手的區段時間換算位置）
+      const ref = series[0]; let secs = '';
+      const s1 = ref.lap.duration_sector_1; const s2 = ref.lap.duration_sector_2;
+      if (s1 && s2) {
+        const dAtT = (tt) => { const i = lastBefore(ref.p, tt, (p) => p.t); const a = ref.p[Math.max(0, i)]; const b = ref.p[i + 1]; return b && b.t > a.t ? a.d + (b.d - a.d) * (tt - a.t) / (b.t - a.t) : a.d; };
+        const b1 = dAtT(s1); const b2 = dAtT(s1 + s2);
+        secs = `<line class="secLine" x1="${x(b1)}" x2="${x(b1)}" y1="${m.t}" y2="${plotB}"/><line class="secLine" x1="${x(b2)}" x2="${x(b2)}" y1="${m.t}" y2="${plotB}"/>`
+          + [[0, b1, 'S1'], [b1, b2, 'S2'], [b2, len, 'S3']].map(([a, b, k]) => `<text class="secTxt" x="${x((a + b) / 2)}" y="${m.t - 4}" text-anchor="middle">${k}</text>`).join('');
+      }
+      const lines = series.map((s) => `<path d="${s.p.map((p, i) => `${i ? 'L' : 'M'}${x(p.d).toFixed(1)} ${y(p.v).toFixed(1)}`).join('')}" stroke="${s.color}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''}/>`).join('');
+      // 小段色帶：比較兩人通過每一小段花的時間，顏色＝較快的車手
+      let strip = ''; let wins = [0, 0]; const bins = narrow ? 20 : 30;
+      if (series.length === 2) {
+        for (let k = 0; k < bins; k++) {
+          const a = len * k / bins; const b = len * (k + 1) / bins;
+          const dt = series.map((s) => interp(s, b, 't') - interp(s, a, 't'));
+          const w = dt[0] <= dt[1] ? 0 : 1; wins[w]++;
+          strip += `<rect x="${x(a).toFixed(1)}" y="${plotB + 8}" width="${(x(b) - x(a) + 0.5).toFixed(1)}" height="10" fill="${series[w].color}"/>`;
+        }
+      }
+      $('#cmpLegend').innerHTML = series.map((s) => `<span><svg width="26" height="10"><line x1="1" y1="5" x2="25" y2="5" stroke="${s.color}" stroke-width="3" stroke-linecap="round" ${s.dash ? 'stroke-dasharray="5 3"' : ''}/></svg>${escapeHtml(s.dr.name_acronym || s.n)} ${L(`第 ${s.lap.lap_number} 圈`, `Lap ${s.lap.lap_number}`)}${L('・', ' · ')}${fmtLap(s.lap.lap_duration)}</span>`).join('');
+      if (series.length === 2) {
+        const [a, b] = series; const fast = a.lap.lap_duration <= b.lap.lap_duration ? a : b; const slow = fast === a ? b : a;
+        const gap = (slow.lap.lap_duration - fast.lap.lap_duration).toFixed(3);
+        const fw = wins[series.indexOf(fast)];
+        $('#cmpSummary').innerHTML = L(`<b>${escapeHtml(fast.dr.name_acronym)}</b> 的最快圈快了 <b>${gap}</b> 秒；在 ${bins} 個小段中有 ${fw} 段比較快。`, `<b>${escapeHtml(fast.dr.name_acronym)}</b>’s fastest lap was <b>${gap}</b> s quicker, faster in ${fw} of ${bins} mini-sectors.`);
+      } else $('#cmpSummary').innerHTML = L('再選一位車手即可比較。', 'Pick a second driver to compare.');
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${L('最快圈速度疊圖', 'Fastest lap speed trace')}">
+        <g class="grid">${grid}</g><g class="axis">${axis}<text x="2" y="${m.t - 4}">km/h</text></g>${secs}<g class="series">${lines}</g>${strip}
+        <g id="cmpHover" style="display:none"><line class="cross" y1="${m.t}" y2="${plotB}"/>${series.map((s) => `<circle class="hoverDot" r="4.5" fill="${s.color}"/>`).join('')}</g>
+        <rect x="${m.l}" y="0" width="${W - m.l - m.r}" height="${H}" fill="transparent" id="cmpHit"/>
+      </svg><div class="chartTip" id="cmpTip"></div>`;
+      const layer = box.querySelector('#cmpHover'); const tip = box.querySelector('#cmpTip');
+      const move = (ev) => {
+        const rect = box.getBoundingClientRect();
+        const px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+        const d = Math.max(0, Math.min(len, (px - m.l) / (W - m.l - m.r) * len));
+        const xx = x(d);
+        layer.style.display = '';
+        layer.querySelector('.cross').setAttribute('x1', xx); layer.querySelector('.cross').setAttribute('x2', xx);
+        layer.querySelectorAll('.hoverDot').forEach((c, k) => { c.setAttribute('cx', xx); c.setAttribute('cy', y(interp(series[k], d, 'v'))); });
+        let html = `<b>${L('圈內距離', 'Distance')} ${(d / 1000).toFixed(2)} km</b>` + series.map((s) => `<div><span><svg width="14" height="8"><line x1="1" y1="4" x2="13" y2="4" stroke="${s.color}" stroke-width="3" ${s.dash ? 'stroke-dasharray="3 2"' : ''}/></svg> ${escapeHtml(s.dr.name_acronym || s.n)}</span><b style="display:inline">${Math.round(interp(s, d, 'v'))} km/h</b></div>`).join('');
+        if (series.length === 2) {
+          const dt = interp(series[0], d, 't') - interp(series[1], d, 't');
+          const ahead = dt <= 0 ? series[0] : series[1];
+          html += `<div><span>${L('累計時間差', 'Time delta')}</span><b style="display:inline">${escapeHtml(ahead.dr.name_acronym || ahead.n)} ${L('領先', 'ahead')} ${Math.abs(dt).toFixed(3)}${L(' 秒', 's')}</b></div>`;
+        }
+        tip.innerHTML = html;
+        tip.style.display = 'block';
+        tip.style.left = (xx + 14 + tip.offsetWidth > W ? xx - 14 - tip.offsetWidth : xx + 14) + 'px';
+        tip.style.top = '10px';
+      };
+      const leave = () => { layer.style.display = 'none'; tip.style.display = 'none'; };
+      const hit = box.querySelector('#cmpHit');
+      hit.addEventListener('mousemove', move);
+      hit.addEventListener('mouseleave', leave);
+      hit.addEventListener('touchstart', move, { passive: true });
+      hit.addEventListener('touchmove', move, { passive: true });
+    }
+    ['#cmpA', '#cmpB'].forEach((id, k) => $(id).addEventListener('change', (e) => { tel.cmp[k] = e.target.value === '' ? null : Number(e.target.value); updateCmp(); }));
+
     /* ================= 比賽直播模式（接 Mac 上的轉送程式 scripts/liveRelay.mjs） ================= */
     // 轉送程式啟動時會把網址寫進 data/liveEndpoint.json；本機測試可在網址加上 ?relay=http://localhost:8787
     const relay = { on: false, es: null, url: null, cars: {}, session: null, outline: null, xy: null, rc: [], radio: [], base: 0, localBase: 0, speed: 1, shown: {}, raf: 0, watchTimer: null, lastMsg: 0 };
@@ -3129,6 +3522,8 @@
       $('#srcNote + details').hidden = true;
       $('#srcNote').innerHTML = L('直播中的名次、差距、圈速、區段、輪胎、天氣、旗號與無線電，來自 F1 官方即時計時資料（livetiming.formula1.com），經由本站的轉送程式即時更新，約有數秒延遲。賽道上的車輛位置是依計時資料推算的，並非實際座標。', 'Live positions, gaps, lap and sector times, tyres, weather, flags and radio come from F1’s official live timing (livetiming.formula1.com) via this site’s relay, with a few seconds’ delay. Car positions on the map are estimated from timing data, not real coordinates.');
       setLiveMsg('');
+      // 直播模式沒有車速資料：遙測面板改顯示說明，速度疊圖隱藏
+      renderTel(true); drawCmp();
       buildRelayMap(relay.outline);
       renderRelay();
       cancelAnimationFrame(relay.raf);
@@ -3327,7 +3722,7 @@
     });
     $('#newsMore').addEventListener('click', () => { newsExpanded = !newsExpanded; renderNews(); });
     let resizeTimer = null;
-    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(renderChart, 150); });
+    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { renderChart(); drawCmp(); }, 150); });
 
     // 點選車手卡片時，切換該車隊的賽車照片
     $('#teamGrid').addEventListener('click', (e) => {
@@ -3404,6 +3799,8 @@
       if (!live.playing) $('#playBtn').textContent = L('▶ 播放', '▶ Play');
       if (!relay.on) $('#modeBadge').textContent = live.isLive ? 'LIVE' : L('回放', 'Replay');
       if (live.map) { renderMapLegend(); drawLive(true); }
+      if (live.session) telFillSelects();
+      renderTel(true); drawCmp();
     }
     $('#langBtn').addEventListener('click', () => setLang(lang === 'en' ? 'zh' : 'en'));
 
